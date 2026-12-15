@@ -1,0 +1,211 @@
+/* ================= ACTIVIDADES ================= */
+
+.actividades {
+  padding-top: 3.5rem;
+}
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filtros__categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filtro {
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  color: var(--texto);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background var(--transicion), color var(--transicion), border-color var(--transicion);
+}
+
+.filtro:hover {
+  border-color: var(--azul-oscuro);
+}
+
+.filtro--activo {
+  background: var(--azul-oscuro);
+  border-color: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+.filtros__anio {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.filtros__anio select {
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Tarjeta de evento ---------- */
+.evento {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--blanco);
+  box-shadow: 0 10px 30px rgba(11, 42, 99, 0.1);
+  color: inherit;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+a.evento:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(11, 42, 99, 0.16);
+}
+
+.evento__portada {
+  position: relative;
+}
+
+.evento .evento__portada img,
+.evento .evento__portada .pendiente {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.evento__portada .pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.evento__album {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(2, 19, 49, 0.78);
+  color: var(--blanco);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.evento__album svg {
+  font-size: 0.65rem;
+}
+
+.evento__info {
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+
+.evento__meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--azul-medio);
+}
+
+.evento__titulo {
+  margin-top: 0.25rem;
+  font-size: 1.15rem;
+  color: var(--texto);
+}
+
+/* ---------- Evento destacado (el más reciente) ---------- */
+.evento--destacado {
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+  background: var(--fondo-suave);
+  box-shadow: none;
+}
+
+.evento--destacado .evento__portada {
+  flex: 3 1 480px;
+  min-width: 0;
+}
+
+.evento--destacado .evento__portada img,
+.evento--destacado .evento__portada .pendiente {
+  height: 100%;
+  min-height: 300px;
+  aspect-ratio: auto;
+}
+
+.evento--destacado .evento__info {
+  flex: 2 1 300px;
+  min-width: 0;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.evento--destacado .evento__meta {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.evento--destacado .evento__titulo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.evento__descripcion {
+  color: var(--texto-suave);
+  line-height: 1.65;
+}
+
+/* ---------- Grilla ---------- */
+.actividades__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.actividades__vacio {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 760px) {
+  .evento--destacado .evento__portada img,
+  .evento--destacado .evento__portada .pendiente {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .evento--destacado .evento__info {
+    padding: 1.5rem;
+  }
+
+  .evento--destacado .evento__titulo {
+    font-size: 1.4rem;
+  }
+}

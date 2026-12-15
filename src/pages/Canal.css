@@ -1,0 +1,407 @@
+/* ================= CANAL (evangelización) ================= */
+
+/* Textos pequeños en mayúscula sobre los títulos */
+.canal__antetitulo {
+  margin-bottom: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+}
+
+.canal__antetitulo--claro {
+  color: var(--azul-claro);
+}
+
+.canal__titulo {
+  font-size: clamp(1.8rem, 3.5vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--texto);
+}
+
+.canal__texto {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+
+.canal__centrado {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.canal__bajada-centrada {
+  text-align: center;
+  color: var(--texto-suave);
+  margin-bottom: 2.25rem;
+}
+
+/* ---------- 1. Portada ---------- */
+.canal__portada {
+  padding-block: calc(5rem + var(--alto-header)) 5.5rem;
+}
+
+.canal__portada-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.canal__portada-texto {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.canal__portada h1 {
+  max-width: 15ch;
+  font-size: clamp(2.4rem, 5.5vw, 3.7rem);
+}
+
+.canal__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.canal__logo {
+  flex: 0 1 360px;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.45));
+}
+
+/* ---------- 2. ¿Qué es Canal? ---------- */
+.canal__que-es {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.canal__que-es > * {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+
+.canal__versiculo {
+  padding: 2.25rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0b2a63, var(--azul-oscuro));
+  color: var(--blanco);
+}
+
+.canal__versiculo p {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.canal__versiculo cite {
+  display: block;
+  margin-top: 0.9rem;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--azul-claro);
+}
+
+/* ---------- 3. Dos caminos ---------- */
+.canal__caminos-seccion {
+  padding-bottom: 5rem;
+}
+
+.canal__caminos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.camino {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--fondo-suave);
+}
+
+.camino .camino__foto {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.camino__foto.pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #e1e8f4;
+}
+
+.camino__info {
+  padding: 1.75rem 1.9rem 2rem;
+}
+
+.camino__info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.camino__info ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--texto-suave);
+  line-height: 1.55;
+}
+
+/* ---------- 4. TikTok ---------- */
+.canal__tiktok {
+  background: #021331;
+  color: var(--blanco);
+  padding-block: 5rem;
+}
+
+.canal__tiktok .canal__titulo {
+  color: var(--blanco);
+}
+
+.canal__tiktok-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3rem;
+}
+
+.canal__tiktok-texto {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.canal__lives {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.canal__lives li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.boton.canal__boton-blanco {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  background: var(--blanco);
+  color: #021331;
+}
+
+.canal__videos {
+  flex: 2 1 480px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.canal__video {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #14274f;
+}
+
+.canal__video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.canal__video:hover img {
+  transform: scale(1.05);
+}
+
+.canal__video--vacio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+}
+
+.canal__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--blanco);
+}
+
+/* ---------- 5. En las calles ---------- */
+.canal__calles-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.canal__proxima {
+  padding: 1rem 1.4rem;
+  border-radius: 16px;
+  background: var(--fondo-suave);
+}
+
+.canal__proxima p {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.canal__proxima strong {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  font-size: 1.1rem;
+  color: var(--texto);
+}
+
+.canal__proxima svg {
+  color: var(--azul-oscuro);
+}
+
+.canal__fotos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 190px;
+  gap: 12px;
+}
+
+.canal__fotos img,
+.canal__fotos .pendiente {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.canal__fotos .pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.canal__fotos > :first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.canal__fotos > :last-child:nth-child(4) {
+  grid-column: span 2;
+}
+
+/* ---------- 6. Llamados finales ---------- */
+.canal__llamados-seccion {
+  padding-bottom: 6rem;
+  scroll-margin-top: var(--alto-header);
+}
+
+.canal__llamados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.llamado {
+  padding: 2.5rem;
+  border-radius: 22px;
+  background: var(--fondo-suave);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.llamado h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.llamado p {
+  color: var(--texto-suave);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.llamado--azul {
+  background: linear-gradient(120deg, #0b2a63, var(--azul-oscuro));
+}
+
+.llamado--azul h2,
+.llamado--azul p {
+  color: var(--blanco);
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 760px) {
+  .canal__portada {
+    padding-block: calc(3.5rem + var(--alto-header)) 3.5rem;
+  }
+
+  /* En celular el logo va arriba del texto, más chico */
+  .canal__logo {
+    order: -1;
+    max-width: 200px;
+  }
+
+  .canal__videos {
+    gap: 0.6rem;
+  }
+
+  .canal__fotos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 130px;
+  }
+
+  .canal__fotos > :first-child {
+    grid-row: span 1;
+  }
+
+  .llamado {
+    padding: 1.75rem;
+  }
+}

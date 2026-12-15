@@ -1,0 +1,286 @@
+/* ================= BANNER ================= */
+.banner {
+  position: relative;
+  min-height: 100svh;
+  /* Sube el banner por detrás del header transparente */
+  margin-top: calc(-1 * var(--alto-header));
+  padding-top: var(--alto-header);
+  max-height: 900px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--blanco);
+  overflow: hidden;
+  isolation: isolate; /* las capas con z-index negativo quedan dentro del banner */
+}
+
+/* Foto con un zoom muy lento ("efecto Ken Burns") */
+.banner__foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center 40%;
+  animation: banner-zoom 20s ease-out forwards;
+}
+
+@keyframes banner-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Capa de color: azul fuerte a la derecha (donde va el texto)
+   que se va aclarando hacia la izquierda para que se vea el escenario */
+.banner__capa {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    /* sombra arriba: da contraste al header transparente (logo y menú) */
+    linear-gradient(to bottom, rgba(14, 26, 61, 0.85) 0, rgba(14, 26, 61, 0.4) 90px, transparent 170px),
+    linear-gradient(to top, rgba(14, 26, 61, 0.85) 0%, transparent 35%),
+    linear-gradient(
+      260deg,
+      rgba(20, 38, 92, 0.95) 0%,
+      rgba(52, 102, 209, 0.82) 40%,
+      rgba(43, 144, 224, 0.35) 75%,
+      rgba(27, 222, 250, 0.15) 100%
+    );
+}
+
+/* ---------- Contenido (logo + texto + botones) ---------- */
+.banner__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-block: 2rem 7.5rem; /* espacio abajo para la franja de horarios */
+  animation: banner-aparecer 0.9s ease-out both;
+}
+
+@keyframes banner-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.banner__logo {
+  width: min(460px, 85vw, 100%);
+  height: auto;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.35));
+}
+
+.banner__bienvenida {
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  font-weight: 600;
+  max-width: 32ch;
+  padding-left: 1rem;
+  border-left: 4px solid var(--dorado-claro);
+}
+
+.banner__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Botones de redes: efecto vidrio */
+.banner__boton-red {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--blanco);
+  backdrop-filter: blur(8px);
+}
+
+.banner__boton-red:hover {
+  background: var(--blanco);
+  color: var(--azul-oscuro);
+}
+
+/* ---------- Franja de horarios ---------- */
+.banner__horarios {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.banner__horarios-contenido {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 1.1rem;
+}
+
+.banner__horarios-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dorado-claro);
+  white-space: nowrap;
+}
+
+.banner__horarios-lista {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.banner__horarios-lista li {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 0.6rem;
+  align-items: baseline;
+  padding: 0 1.75rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.banner__dia {
+  font-weight: 700;
+}
+
+.banner__hora {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.banner__desc {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Flecha para bajar */
+.banner__bajar {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  animation: banner-rebote 2s ease-in-out infinite;
+}
+
+@keyframes banner-rebote {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ================= COMPUTADOR: contenido a la derecha ================= */
+@media (min-width: 761px) {
+  .banner__contenido {
+    /* Empuja el bloque a la derecha dejándole ~580px de ancho */
+    padding-left: max(0px, calc(min(100vw - 2.5rem, var(--ancho-maximo)) - 580px));
+  }
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 760px) {
+  .banner__capa {
+    /* en celular el degradado va de arriba hacia abajo */
+    background: linear-gradient(
+      to bottom,
+      rgba(20, 38, 92, 0.75) 0%,
+      rgba(52, 102, 209, 0.75) 50%,
+      rgba(14, 26, 61, 0.95) 100%
+    );
+  }
+
+  .banner__contenido {
+    align-items: center;
+    text-align: center;
+    padding-block: 1.5rem;
+    gap: 1rem;
+    /* el contenido usa todo el espacio libre y queda centrado; los horarios van al fondo */
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Logo más chico en celular: cambien el 240px si lo quieren más grande o más chico */
+  .banner__logo {
+    width: min(240px, 62vw);
+  }
+
+  .banner__bienvenida {
+    border-left: none;
+    padding-left: 0;
+    font-size: 1rem;
+  }
+
+  .banner__botones {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .banner__botones .boton {
+    padding: 0.65rem 1.15rem;
+    font-size: 0.95rem;
+  }
+
+  /* La franja deja de flotar y queda debajo del contenido */
+  .banner__horarios {
+    position: static;
+  }
+
+  .banner__horarios-contenido {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-block: 1rem 1.25rem;
+  }
+
+  /* Ocupa toda la pantalla, igual que en computador */
+  .banner {
+    min-height: 100svh;
+  }
+
+  .banner__horarios-lista {
+    flex-direction: column;
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .banner__horarios-lista li {
+    border-left: none;
+    padding: 0.45rem 1rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    justify-content: center;
+    text-align: center;
+  }
+
+  .banner__bajar {
+    display: none;
+  }
+}
+
+/* Si la persona desactivó las animaciones en su sistema, se respetan */
+@media (prefers-reduced-motion: reduce) {
+  .banner__foto,
+  .banner__contenido,
+  .banner__bajar {
+    animation: none;
+  }
+}

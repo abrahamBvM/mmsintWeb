@@ -1,0 +1,277 @@
+/* ================= HEADER ================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--alto-header);
+  color: var(--blanco);
+}
+
+/* Fondo del header: azul oscuro con efecto vidrio.
+   Va en un ::before (y no en .header) porque si .header tuviera backdrop-filter,
+   el menú de celular (position: fixed) quedaría atrapado dentro del header. */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(20, 38, 92, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.35s ease;
+}
+
+/* En la portada, arriba de todo: sin fondo, flotando sobre la foto */
+.header--transparente::before,
+.header--menu-abierto::before {
+  opacity: 0;
+}
+
+.header__contenido {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  position: relative;
+  z-index: 2; /* queda sobre el menú del celular */
+}
+
+/* Alto del logo: cámbienlo aquí si lo quieren más grande o más chico */
+.header__logo img {
+  height: 34px;
+  width: auto;
+  /* sombra suave para que el logo se lea sobre fotos claras */
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 480px) {
+  .header__logo img {
+    height: 26px;
+  }
+}
+
+.header__hamburguesa {
+  display: none;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Menú ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav__lista {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav__item {
+  position: relative;
+}
+
+.nav__enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background var(--transicion);
+}
+
+.nav__boton {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav__enlace:hover,
+.nav__enlace.active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.nav__flecha {
+  font-size: 0.7rem;
+  transition: transform var(--transicion);
+}
+
+.nav__item--abierto .nav__flecha {
+  transform: rotate(180deg);
+}
+
+/* ---------- Submenú (computador) ---------- */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-top: 0.75rem; /* espacio "invisible" para que el mouse no pierda el hover */
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 0;
+}
+
+.submenu::before {
+  /* fondo blanco del panel */
+  content: '';
+  position: absolute;
+  inset: 0.75rem 0 0 0;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  z-index: -1;
+}
+
+.submenu__grupo {
+  padding: 1.25rem 1.5rem;
+}
+
+.submenu__titulo {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--azul-medio);
+  margin-bottom: 0.5rem;
+}
+
+.submenu__enlace {
+  display: block;
+  padding: 0.3rem 0;
+  color: var(--texto);
+  font-weight: 600;
+  transition: color var(--transicion);
+}
+
+.submenu__enlace:hover,
+.submenu__enlace.active {
+  color: var(--azul-oscuro);
+}
+
+/* Tercer nivel (los departamentos) */
+.submenu__lista--nivel-2 {
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--borde);
+  margin: 0.15rem 0 0.4rem;
+}
+
+.submenu__lista--nivel-2 .submenu__enlace {
+  font-weight: 400;
+  font-size: 0.9rem;
+  padding: 0.15rem 0;
+  color: var(--texto-suave);
+}
+
+/* Mostrar el submenú: al pasar el mouse, al navegar con teclado o al hacer clic */
+@media (min-width: 901px) {
+  .nav__item--con-submenu:hover .submenu,
+  .nav__item--con-submenu:focus-within .submenu,
+  .nav__item--abierto .submenu {
+    display: grid;
+  }
+}
+
+/* ================= CELULAR (pantalla completa) ================= */
+@media (max-width: 900px) {
+  .header__hamburguesa {
+    display: block;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: calc(var(--alto-header) + 1rem) 1.5rem 2rem;
+    background: var(--degradado);
+    overflow-y: auto;
+
+    /* oculto por defecto */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transicion), visibility var(--transicion);
+  }
+
+  .nav--abierto {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav__lista {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .nav__enlace {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 1.35rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radio);
+  }
+
+  .submenu {
+    position: static;
+    transform: none;
+    padding: 0 0 0.5rem 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .submenu::before {
+    display: none;
+  }
+
+  .nav__item--abierto .submenu {
+    display: grid;
+  }
+
+  .submenu__grupo {
+    padding: 0.5rem 0;
+  }
+
+  .submenu__titulo {
+    color: var(--azul-claro);
+  }
+
+  .submenu__enlace,
+  .submenu__lista--nivel-2 .submenu__enlace {
+    color: var(--blanco);
+    font-size: 1.05rem;
+  }
+
+  .submenu__lista--nivel-2 {
+    border-left-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .submenu__enlace:hover,
+  .submenu__enlace.active {
+    color: var(--azul-claro);
+  }
+
+  .nav__redes {
+    justify-content: center;
+    font-size: 1.6rem;
+  }
+}

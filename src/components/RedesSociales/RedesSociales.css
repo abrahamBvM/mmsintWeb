@@ -1,0 +1,16 @@
+.redes {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.15rem;
+}
+
+.redes a {
+  display: grid;
+  place-items: center;
+  transition: color var(--transicion), transform var(--transicion);
+}
+
+.redes a:hover {
+  color: var(--dorado-claro);
+  transform: translateY(-2px);
+}

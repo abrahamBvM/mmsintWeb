@@ -1,0 +1,52 @@
+.footer {
+  background: #14265CF2;
+  color: rgba(255, 255, 255, 0.85);
+  padding-top: 4rem;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer__logo {
+  width: 190px;
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+
+.footer__nombre {
+  font-weight: 700;
+  color: var(--blanco);
+}
+
+.footer__direccion {
+  margin-bottom: 0.5rem;
+}
+
+.footer__titulo {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dorado-claro);
+  margin-top: 0.5rem;
+}
+
+.footer__enlaces a:hover {
+  color: var(--azul-claro);
+}
+
+.footer__copy {
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}

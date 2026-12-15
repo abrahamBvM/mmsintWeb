@@ -1,0 +1,53 @@
+.tarjeta {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transicion);
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+}
+
+.tarjeta__imagen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Mientras no haya foto */
+.tarjeta__imagen--vacia {
+  background: var(--degradado);
+  opacity: 0.85;
+}
+
+.tarjeta__cuerpo {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.tarjeta__titulo {
+  font-size: 1.2rem;
+  color: var(--azul-oscuro);
+}
+
+.tarjeta__texto {
+  color: var(--texto-suave);
+  flex: 1;
+}
+
+.tarjeta__enlace {
+  font-weight: 700;
+  color: var(--azul-medio);
+  align-self: flex-start;
+}
+
+.tarjeta__enlace:hover {
+  color: var(--azul-oscuro);
+}

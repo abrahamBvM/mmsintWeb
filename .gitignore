@@ -1,0 +1,19 @@
+# Dependencias (se instalan con npm install, no se suben)
+node_modules/
+
+# Carpeta generada por "npm run build"
+dist/
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Variables secretas (nunca subir)
+.env
+.env.*
+
+# Generado por scripts/ultimo-en-vivo.mjs (se crea solo)
+public/ultimo-en-vivo.json

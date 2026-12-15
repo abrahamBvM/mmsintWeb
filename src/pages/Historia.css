@@ -1,0 +1,207 @@
+/* ================= NUESTRA HISTORIA ================= */
+
+/* ---------- Introducción ---------- */
+.historia__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.historia__intro > * {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+
+.historia__texto {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+
+.historia__versiculo {
+  padding: 2rem;
+  border-radius: 18px;
+  background: var(--fondo-suave);
+}
+
+.historia__versiculo p {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--azul-oscuro);
+}
+
+.historia__versiculo cite {
+  display: block;
+  margin-top: 0.9rem;
+  font-style: normal;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+/* ---------- Línea de tiempo ---------- */
+.historia__tiempo {
+  padding-bottom: 6rem;
+}
+
+.linea {
+  list-style: none;
+  position: relative;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* La línea vertical del centro */
+.linea::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  background: #d6e3fb;
+}
+
+/* Cada hito: caja | punto | foto */
+.hito {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: center;
+}
+
+.hito__caja {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 1.5rem 1.75rem;
+  border-radius: 18px;
+  background: var(--blanco);
+  box-shadow: 0 10px 30px rgba(11, 42, 99, 0.1);
+}
+
+.hito__punto {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--azul-oscuro);
+  border: 5px solid #d6e3fb;
+}
+
+.hito__punto--actual {
+  background: var(--azul-claro);
+}
+
+.hito__foto {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* Hitos pares: la caja pasa a la derecha y la foto a la izquierda */
+.hito--invertido .hito__caja {
+  grid-column: 3;
+}
+
+.hito--invertido .hito__foto {
+  grid-column: 1;
+}
+
+.hito__anio {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--azul-oscuro);
+}
+
+.hito__titulo {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.hito__texto {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+
+.hito__foto img,
+.hito__foto .pendiente {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.hito__foto .pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fotos antiguas en blanco y negro */
+.hito__img--antigua {
+  filter: grayscale(1) sepia(0.15);
+}
+
+/* ---------- Cifras ---------- */
+.historia__cifras {
+  background: linear-gradient(120deg, #14265CF2, var(--azul-oscuro));
+  color: var(--blanco);
+  padding-block: 4rem;
+}
+
+.historia__cifras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.historia__numero {
+  font-size: 2.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.historia__cifra-texto {
+  margin-top: 0.25rem;
+  opacity: 0.85;
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 760px) {
+  /* La línea pasa a la izquierda */
+  .linea::before {
+    left: 19px;
+  }
+
+  /* punto | caja, y la foto debajo de la caja */
+  .hito,
+  .hito--invertido {
+    grid-template-columns: 40px minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  .hito__punto {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hito__caja,
+  .hito--invertido .hito__caja {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hito__foto,
+  .hito--invertido .hito__foto {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
