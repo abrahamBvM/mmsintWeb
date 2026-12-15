@@ -1,0 +1,202 @@
+.testimonios__carrusel {
+  width: 100%;
+}
+
+.testimonios__escenario {
+  position: relative;
+  width: min(100%, 1040px);
+  height: 330px;
+  margin-inline: auto;
+  overflow-x: clip;
+  perspective: 1200px;
+}
+
+.testimonios__tarjeta {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(76%, 700px);
+  min-height: 270px;
+  padding: 2rem 2.25rem 1.75rem;
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--dorado-claro);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  text-align: left;
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 700ms ease,
+    filter 700ms ease;
+}
+
+.testimonios__tarjeta--activo {
+  z-index: 2;
+  opacity: 1;
+  filter: blur(0);
+  pointer-events: auto;
+  transform: translateX(-50%) rotateY(0) scale(1);
+}
+
+.testimonios__tarjeta--anterior {
+  z-index: 1;
+  opacity: 0.58;
+  filter: blur(3px);
+  transform: translateX(-97%) rotateY(18deg) scale(0.88);
+}
+
+.testimonios__tarjeta--siguiente {
+  z-index: 1;
+  opacity: 0.58;
+  filter: blur(3px);
+  transform: translateX(-3%) rotateY(-18deg) scale(0.88);
+}
+
+.testimonios__etiqueta {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--fondo-suave);
+  color: var(--azul-oscuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.testimonios__comillas {
+  display: block;
+  height: 2.5rem;
+  color: var(--azul-medio);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.testimonios__cita {
+  margin-bottom: 1.5rem;
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.testimonios__autor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+}
+
+.testimonios__autor strong {
+  color: var(--azul-oscuro);
+}
+
+.testimonios__autor span {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.testimonios__controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.testimonios__flecha {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--blanco);
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+  transition: background var(--transicion), transform var(--transicion);
+}
+
+.testimonios__flecha:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.testimonios__puntos {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.testimonios__punto {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: transform var(--transicion), background var(--transicion);
+}
+
+.testimonios__punto--activo {
+  transform: scale(1.35);
+  background: var(--dorado-claro);
+}
+
+.testimonios__accion {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.testimonios__accion .boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.testimonios__accion p {
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonios__tarjeta,
+  .testimonios__flecha,
+  .testimonios__punto {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .testimonios__escenario {
+    height: 370px;
+  }
+
+  .testimonios__tarjeta {
+    width: 88%;
+    min-height: 310px;
+    padding: 1.5rem;
+  }
+
+  .testimonios__tarjeta--anterior {
+    transform: translateX(-95%) rotateY(14deg) scale(0.9);
+  }
+
+  .testimonios__tarjeta--siguiente {
+    transform: translateX(-5%) rotateY(-14deg) scale(0.9);
+  }
+
+  .testimonios__autor {
+    flex-direction: column;
+  }
+}
