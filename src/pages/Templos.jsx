@@ -73,7 +73,7 @@ export default function Templos() {
           {/* 3. Otras sedes (solo si hay) */}
           {templos.sedes.length > 0 && (
             <>
-              <h2 className="seccion__titulo templos__subtitulo">Otras sedes</h2>
+              <h2 className="seccion__titulo templos__subtitulo">Iglesias bajo cobertura</h2>
               <div className="templos__sedes">
                 {templos.sedes.map((s) => (
                   <article key={s.nombre} className="sede">

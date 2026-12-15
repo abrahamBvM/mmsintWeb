@@ -7,6 +7,7 @@
 // y luego en el hito:  imagen: fotoPrimerTemplo,
 // Si un hito no tiene foto (imagen: null), se muestra un recuadro "pendiente".
 // =========================================================
+import fotoComienzos from '../assets/comienzos.png'
 
 export const historia = {
   // Foto de la cabecera de esta página. null = usa la foto del culto.
@@ -32,7 +33,7 @@ export const historia = {
       anio: '2008',
       titulo: 'Los primeros pasos',
       texto: 'El 31 de mayo de 2008 abrimos las puertas de una pequeña iglesia en Av. Lo Martínez 942, comuna de El Bosque.',
-      imagen: null,
+      imagen: fotoComienzos,
       antigua: true,
     },
     {
