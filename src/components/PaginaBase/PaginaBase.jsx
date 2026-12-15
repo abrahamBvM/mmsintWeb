@@ -9,11 +9,14 @@
 import fotoPorDefecto from '../../assets/culto.jpg'
 import './PaginaBase.css'
 
-export default function PaginaBase({ titulo, bajada, etiqueta, imagen, envolver = true, children }) {
+export default function PaginaBase({ titulo, bajada, etiqueta, imagen, posicion, envolver = true, children }) { 
   const foto = imagen || fotoPorDefecto
   return (
     <>
-      <section className="pagina__cabecera" style={{ '--foto-cabecera': `url(${foto})` }}>
+      <section
+        className="pagina__cabecera"
+        style={{ '--foto-cabecera': `url(${foto})`, '--posicion-foto': posicion }} 
+      >
         <div className="contenedor">
           {etiqueta && <p className="pagina__etiqueta">{etiqueta}</p>}
           <h1>{titulo}</h1>

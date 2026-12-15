@@ -18,6 +18,8 @@
 //   import jovenes1 from '../assets/departamentos/jovenes-1.jpg'
 // y úsalas:  foto: fotoJovenes,   galeria: [jovenes1, jovenes2, ...],
 // =========================================================
+import danzabanner from '../assets/banners/danza.png'
+import alabanzabanner from '../assets/banners/alabanza.jpg'
 
 export const departamentos = [
   {
@@ -80,7 +82,8 @@ export const departamentos = [
     nombre: 'Alabanza',
     resumen: 'Descripción POR DEFINIR.',
     lema: '[Lema o versículo]',
-    foto: null,
+    foto: alabanzabanner,
+    posicionFoto: 'center 58%',
     cuando: '[Día y hora de ensayo]',
     donde: '[Lugar]',
     paraQuien: '[Para quién]',
@@ -119,7 +122,8 @@ export const departamentos = [
     nombre: 'Danza',
     resumen: 'Descripción POR DEFINIR.',
     lema: '[Lema o versículo]',
-    foto: null,
+    foto: danzabanner,
+    posicionFoto: 'center 90%',
     cuando: '[Día y hora]',
     donde: '[Lugar]',
     paraQuien: '[Para quién]',

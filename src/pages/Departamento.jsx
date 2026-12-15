@@ -44,6 +44,7 @@ export default function Departamento() {
       titulo={depto.nombre}
       bajada={depto.lema}
       imagen={depto.foto}
+      posicion={depto.posicionFoto}
       envolver={false}
     >
       {/* 1. Datos rápidos (se montan sobre el borde de la cabecera) */}

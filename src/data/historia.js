@@ -7,6 +7,7 @@
 // y luego en el hito:  imagen: fotoPrimerTemplo,
 // Si un hito no tiene foto (imagen: null), se muestra un recuadro "pendiente".
 // =========================================================
+import fotoComienzos from '../assets/comienzos.png'
 
 export const historia = {
   // Foto de la cabecera de esta página. null = usa la foto del culto.
@@ -33,7 +34,7 @@ export const historia = {
       anio: '[AÑO]',
       titulo: 'Los primeros pasos',
       texto: '[Qué pasó: primeras reuniones, en qué casa o lugar, quiénes estaban.]',
-      imagen: null,
+      imagen: fotoComienzos,
       antigua: true,
     },
     {
