@@ -18,8 +18,8 @@
 //   import jovenes1 from '../assets/departamentos/jovenes-1.jpg'
 // y úsalas:  foto: fotoJovenes,   galeria: [jovenes1, jovenes2, ...],
 // =========================================================
-import danzabanner from '../assets/banners/danza.png'
-import alabanzabanner from '../assets/banners/alabanza.jpg'
+import danzabanner from '../assets/Banners/danza.png'
+import alabanzabanner from '../assets/Banners/alabanza.jpg'
 
 export const departamentos = [
   {
