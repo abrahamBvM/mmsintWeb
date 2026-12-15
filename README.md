@@ -50,17 +50,3 @@ src/
 ├── pages/            Páginas completas
 └── assets/           Imágenes y videos
 ```
-
-Todo lo marcado con `POR DEFINIR`, `TODO` o la caja punteada "pendiente" falta por completar.
-
-## Pendientes principales
-
-- [ ] Logo e imagen del culto (Header, Banner, Footer)
-- [ ] Completar datos reales en `src/data/sitio.js`
-- [ ] Componente Carrusel (Novedades)
-- [ ] Testimonios
-- [ ] Videos de "¿Quieres ser parte?"
-- [ ] Conectar formulario de contacto (Formspree / EmailJS)
-- [ ] Definir forma de donar
-- [ ] Contenido de páginas internas
-- [ ] Extras: chat IA, recorrido 3D (por confirmar)
