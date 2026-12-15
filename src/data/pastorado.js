@@ -7,6 +7,10 @@
 // y luego:  foto: fotoPastores,
 // Si no hay foto (foto: null), se muestra un recuadro "pendiente".
 // =========================================================
+import fotopastores from '../assets/pastorMauricio-PastoraLissette.jpeg'
+import FotoElias from '../assets/Diaconos/Elias.jpg'
+import FotoAbraham from '../assets/Diaconos/Abraham.jpg'
+//import FotoBenjamin from '../assets/Diaconos/Benjamin.jpg'
 
 export const pastorado = {
   // Foto de la cabecera. null = usa la foto del culto.
@@ -16,9 +20,9 @@ export const pastorado = {
 
   // Pastores principales y su mensaje
   principales: {
-    nombres: '[Nombre] y [Nombre]',
+    nombres: 'Mauricio Barrera / Lissette Moreno',
     cargo: 'Pastores principales',
-    foto: null,
+    foto: fotopastores,
     mensaje: {
       antetitulo: 'Un mensaje de nuestros pastores',
       titulo: '[Título del mensaje pastoral]',
@@ -44,8 +48,8 @@ export const pastorado = {
 
   // Diáconos. Si la lista queda vacía, la sección no aparece.
   diaconos: [
-    { nombre: '[Nombre]', cargo: 'Diácono', foto: null },
-    { nombre: '[Nombre]', cargo: 'Diácono', foto: null },
-    { nombre: '[Nombre]', cargo: 'Diácono', foto: null },
+    { nombre: 'Abraham Barrera', cargo: 'Diácono', foto: FotoAbraham },
+    { nombre: 'Elías Barrera', cargo: 'Diácono', foto: FotoElias },
+    { nombre: 'Benjamín Barrera', cargo: 'Diácono', foto: null },
   ],
 }
