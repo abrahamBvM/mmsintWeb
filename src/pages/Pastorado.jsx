@@ -82,7 +82,9 @@ export default function Pastorado() {
               {pastorado.diaconos.map((persona, i) => (
                 <article key={i} className="equipo__persona">
                   {persona.foto ? (
-                    <img className="equipo__foto" src={persona.foto} alt={persona.nombre} loading="lazy" />
+                    <div className="equipo__foto equipo__marco">
+                      <img src={persona.foto} alt={persona.nombre} loading="lazy" />
+                    </div>
                   ) : (
                     <div className="equipo__foto pendiente">Foto</div>
                   )}
