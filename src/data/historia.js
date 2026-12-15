@@ -12,17 +12,16 @@ export const historia = {
   // Foto de la cabecera de esta página. null = usa la foto del culto.
   // Para usar otra: impórtala arriba y pon su nombre aquí, ej: cabecera: fotoCabecera,
   cabecera: null,
-  bajada: '[Frase que resuma el camino de la iglesia en una línea]',
+  bajada: ' ',
 
   intro: {
     titulo: 'Cómo empezó todo',
-    texto:
-      '[Párrafo de introducción: dónde, cuándo y cómo nació el ministerio. Tres o cuatro líneas que inviten a seguir leyendo la línea de tiempo.]',
+    texto: 'El 31 de mayo de 2008 abrimos las puertas de una pequeña iglesia en Av. Lo Martínez 942, comuna de El Bosque. El local medía apenas 4 × 8 metros. Desde el primer día oramos para que Dios nos guiara al escoger su nombre. Después de esa oración, recibimos Éxodo 24:16, el pasaje que habla de la gloria de Dios sobre el monte Sinaí. El pastor Juan Moya daba cobertura al templo Olam de las Asambleas de Dios, dirigido por la pastora María Elena Araya. Juntos ordenaron a los pastores Mauricio Barrera y Lissette Moreno. Así comenzamos la tarea de levantar esta iglesia y mantener sus puertas abiertas para cada persona que necesita de Jesús.',
   },
 
   versiculo: {
-    texto: '[Versículo o frase que marcó la historia de la iglesia]',
-    cita: '[Cita bíblica]',
+    texto: '«Y la gloria de Jehová reposó sobre el monte Sinaí…»',
+    cita: 'Éxodo 24:16, Reina-Valera 1960',
   },
 
   // Línea de tiempo, de lo más antiguo a lo más reciente.
@@ -30,29 +29,29 @@ export const historia = {
   // actual: true  → el punto de la línea se marca en celeste (para el último, "Hoy")
   hitos: [
     {
-      anio: '[AÑO]',
+      anio: '2008',
       titulo: 'Los primeros pasos',
-      texto: '[Qué pasó: primeras reuniones, en qué casa o lugar, quiénes estaban.]',
+      texto: 'El 31 de mayo de 2008 abrimos las puertas de una pequeña iglesia en Av. Lo Martínez 942, comuna de El Bosque.',
       imagen: null,
       antigua: true,
     },
     {
-      anio: '[AÑO]',
-      titulo: 'El primer templo',
-      texto: '[Cuándo tuvieron su primer lugar propio y qué significó.]',
+      anio: '2019',
+      titulo: 'Una nueva etapa',
+      texto: 'En 2019 solicitamos a nuestra cobertura, de manera ordenada, salir con su bendición de las Asambleas de Dios. Después de 11 años juntos, dimos el paso hacia la formación de Ministerios Monte Sinaí Chile.',
       imagen: null,
       antigua: true,
     },
     {
-      anio: '[AÑO]',
-      titulo: '[Un hito importante]',
-      texto: '[Nuevo nombre, nuevo pastorado, un departamento que nació, etc.]',
+      anio: '2019',
+      titulo: 'Expansión',
+      texto: 'Meses más tarde asumimos la cobertura de dos iglesias del sur de Chile: una en Yumbel y otra en Río Claro, a unos 20 kilómetros de distancia entre ellas. También nombramos pastores evangelistas en Concepción. Seguimos trabajando para llevar el evangelio a más personas.',
       imagen: null,
     },
     {
       anio: 'Hoy',
       titulo: 'Monte Sinaí Internacional',
-      texto: '[Dónde están hoy: templos, departamentos, canal, fundación.]',
+      texto: 'En 2026, junto al directorio, decidimos dar un nuevo paso: pasar de Ministerios Monte Sinaí Chile a Ministerios Monte Sinaí Internacional. Hemos visto cómo lo que creemos que Dios nos prometió se ha ido cumpliendo paso a paso.',
       imagen: null,
       actual: true,
     },
@@ -61,7 +60,7 @@ export const historia = {
   // Franja de cifras al final
   cifras: [
     { numero: '18', texto: 'años de ministerio' },
-    { numero: '[N]', texto: 'templos' },
+    { numero: '3', texto: 'templos' },
     { numero: '7', texto: 'departamentos' },
     { numero: '3', texto: 'cultos por semana' },
   ],
