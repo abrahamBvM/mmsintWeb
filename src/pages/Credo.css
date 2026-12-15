@@ -1,0 +1,144 @@
+/* ================= NUESTRO CREDO ================= */
+
+.credo__titulo {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Tarjetas ---------- */
+.credo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.credo__tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: var(--fondo-suave);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.credo__tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
+}
+
+.credo__icono {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--blanco);
+  color: var(--azul-oscuro);
+  font-size: 1.4rem;
+  box-shadow: 0 4px 12px rgba(52, 102, 209, 0.12);
+}
+
+.credo__nombre {
+  margin-top: 0.4rem;
+  font-size: 1.2rem;
+}
+
+.credo__texto {
+  color: var(--texto-suave);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.credo__cita {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--azul-medio);
+}
+
+/* ---------- Más detalle (acordeón) ---------- */
+.credo__detalle-seccion {
+  padding-top: 1rem;
+}
+
+.credo__detalle {
+  max-width: 900px;
+}
+
+.credo__detalle .credo__titulo {
+  margin-bottom: 0.5rem;
+}
+
+.credo__ayuda {
+  margin: 0 0 1.75rem;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.credo__acordeon {
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.credo__punto + .credo__punto {
+  border-top: 1px solid var(--borde);
+}
+
+.credo__punto summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 1.6rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none; /* quita el triángulo por defecto */
+  transition: background var(--transicion);
+}
+
+.credo__punto summary::-webkit-details-marker {
+  display: none;
+}
+
+.credo__punto summary:hover {
+  background: var(--fondo-suave);
+}
+
+/* Signo + que se convierte en − al abrir */
+.credo__signo {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.credo__signo::before,
+.credo__signo::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--azul-oscuro);
+  transition: transform var(--transicion);
+}
+
+.credo__signo::after {
+  transform: rotate(90deg);
+}
+
+.credo__punto[open] .credo__signo::after {
+  transform: rotate(0deg);
+}
+
+.credo__punto-texto {
+  padding: 0 1.6rem 1.5rem;
+  color: var(--texto-suave);
+  line-height: 1.75;
+  white-space: pre-line; /* respeta los saltos de línea del texto */
+}

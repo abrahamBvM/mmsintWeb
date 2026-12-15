@@ -1,0 +1,227 @@
+/* ================= NUESTROS TEMPLOS ================= */
+
+.templos {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Botón con borde azul (se usa junto a "Cómo llegar").
+   ".boton.boton--borde" para que gane a los estilos generales de .boton */
+.boton.boton--borde {
+  border-color: var(--azul-oscuro);
+  color: var(--azul-oscuro);
+  background: transparent;
+}
+
+.boton.boton--borde:hover {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+/* ---------- Templo principal ---------- */
+.templo-principal {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--blanco);
+  box-shadow: 0 14px 40px rgba(11, 42, 99, 0.12);
+}
+
+.templo-principal__foto {
+  position: relative;
+  flex: 1 1 480px;
+  min-width: 0;
+  min-height: 340px;
+}
+
+.templo-principal__foto img,
+.templo-principal__foto .pendiente {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.templo-principal__foto .pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.templo-principal__etiqueta {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.templo-principal__info {
+  flex: 1 1 420px;
+  min-width: 0;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.templo-principal__nombre {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.templo-principal__direccion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--texto-suave);
+}
+
+.templo-principal__direccion svg {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  color: var(--azul-oscuro);
+}
+
+.templo-principal__horarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+.templo-principal__horarios li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--fondo-suave);
+}
+
+.templo__dia {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.templo__hora {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.templo__culto {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.templo-principal__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* ---------- Mapa ---------- */
+.templos__mapa {
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  aspect-ratio: 21 / 8;
+  min-height: 300px;
+  background: var(--fondo-suave);
+}
+
+.templos__mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Otras sedes ---------- */
+.templos__subtitulo {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+.templos__sedes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.sede {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--blanco);
+  box-shadow: 0 10px 30px rgba(11, 42, 99, 0.1);
+}
+
+.sede__foto {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.sede__foto.pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.sede__info {
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sede__info h3 {
+  font-size: 1.2rem;
+}
+
+.sede__direccion {
+  color: var(--texto-suave);
+}
+
+.sede__horarios {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--azul-medio);
+}
+
+.sede__enlace {
+  margin-top: 0.3rem;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 760px) {
+  .templo-principal__foto {
+    min-height: 240px;
+  }
+
+  .templo-principal__info {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .templos__mapa {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+}

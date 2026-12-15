@@ -1,0 +1,184 @@
+/* ================= PLANTILLA DE DEPARTAMENTO ================= */
+
+/* ---------- Datos rápidos ---------- */
+.depto__datos {
+  position: relative;
+  z-index: 1;
+  margin-top: -2.5rem; /* se monta sobre el borde de la cabecera */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.depto__dato {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 16px;
+  background: var(--blanco);
+  box-shadow: 0 12px 32px rgba(11, 42, 99, 0.14);
+}
+
+.depto__dato-icono {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  color: var(--azul-oscuro);
+}
+
+.depto__dato-etiqueta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.depto__dato-valor {
+  margin-top: 0.2rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+/* ---------- ¿Quiénes somos? + líder ---------- */
+.depto__cuerpo {
+  padding-block: 4.5rem;
+}
+
+.depto__quienes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3.5rem;
+  align-items: flex-start;
+}
+
+.depto__texto {
+  flex: 2 1 460px;
+  min-width: 0;
+}
+
+.depto__texto p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+
+.depto__texto p + p {
+  margin-top: 0.9rem;
+}
+
+.depto__lider {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 1.75rem;
+  border-radius: 20px;
+  background: var(--fondo-suave);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.depto__lider-etiqueta {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+}
+
+.depto__lider .depto__lider-foto {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.depto__lider .depto__lider-foto.pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 0.8rem;
+  background: var(--blanco);
+}
+
+.depto__lider-nombre {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.depto__lider .boton {
+  margin-top: 0.25rem;
+}
+
+/* ---------- Galería ---------- */
+.depto__galeria-seccion {
+  padding-bottom: 5rem;
+}
+
+.depto__galeria {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 180px;
+  gap: 12px;
+}
+
+.depto__galeria img,
+.depto__galeria .pendiente {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.depto__galeria .pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* La primera foto es grande (2×2) */
+.depto__galeria > :first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.depto__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.depto__volver:hover {
+  color: var(--azul-medio);
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 760px) {
+  .depto__datos {
+    margin-top: -2rem;
+    gap: 0.75rem;
+  }
+
+  .depto__cuerpo {
+    padding-block: 3rem;
+  }
+
+  .depto__galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 130px;
+  }
+
+  /* En celular la primera ocupa el ancho completo */
+  .depto__galeria > :first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}

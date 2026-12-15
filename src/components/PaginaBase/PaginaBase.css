@@ -1,0 +1,42 @@
+/* Cabecera de las páginas internas: foto con capa azul (como el banner de inicio) */
+.pagina__cabecera {
+  background:
+    /* sombra arriba: da contraste al header transparente */
+    linear-gradient(to bottom, rgba(14, 26, 61, 0.85) 0, rgba(14, 26, 61, 0.4) 90px, transparent 170px),
+    linear-gradient(100deg, rgba(2, 19, 49, 0.94), rgba(52, 102, 209, 0.78) 60%, rgba(43, 144, 224, 0.45)),
+    var(--foto-cabecera, none) center 40% / cover no-repeat,
+    var(--azul-oscuro);
+  color: var(--blanco);
+  /* Sube la cabecera por detrás del header transparente */
+  margin-top: calc(-1 * var(--alto-header));
+  padding-block: calc(6rem + var(--alto-header)) 5.5rem;
+}
+
+.pagina__etiqueta {
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-claro);
+}
+
+.pagina__cabecera h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.pagina__bajada {
+  margin-top: 1rem;
+  max-width: 35rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+@media (max-width: 760px) {
+  .pagina__cabecera {
+    padding-block: calc(4rem + var(--alto-header)) 3.5rem;
+  }
+}

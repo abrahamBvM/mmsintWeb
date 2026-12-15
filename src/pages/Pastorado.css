@@ -1,0 +1,271 @@
+/* ================= PASTORADO ================= */
+
+/* ---------- Pastores principales ---------- */
+.pastores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.pastores__foto {
+  position: relative;
+  flex: 1 1 400px;
+  min-width: 0;
+  max-width: 520px;
+}
+
+.pastores .pastores__foto img,
+.pastores .pastores__foto .pendiente {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.pastores__foto .pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Placa azul con los nombres, sobre la esquina de la foto */
+.pastores__placa {
+  position: absolute;
+  right: -16px;
+  bottom: 32px;
+  padding: 1rem 1.4rem;
+  border-radius: 16px;
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  box-shadow: 0 12px 30px rgba(11, 42, 99, 0.25);
+}
+
+.pastores__cargo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.pastores__nombres {
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.pastores__mensaje {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pastores__antetitulo {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+}
+
+.pastores__titulo {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--texto);
+}
+
+.pastores__parrafo {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+
+.pastores__firma {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--azul-oscuro);
+}
+
+/* ---------- Títulos de Matrimonio pastoral y Diáconos ---------- */
+.equipo {
+  background: var(--fondo-suave);
+}
+
+.equipo__titulo {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.equipo__bajada {
+  text-align: center;
+  color: var(--texto-suave);
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Matrimonio pastoral ---------- */
+.matrimonios {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.matrimonio {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--blanco);
+  box-shadow: 0 10px 30px rgba(11, 42, 99, 0.1);
+}
+
+.matrimonio__foto {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.matrimonio .matrimonio__foto img,
+.matrimonio .matrimonio__foto .pendiente {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.matrimonio__foto .pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.matrimonio__info {
+  flex: 1 1 360px;
+  min-width: 0;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.matrimonio__cargo {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+}
+
+.matrimonio__nombres {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--texto);
+}
+
+.matrimonio__texto {
+  color: var(--texto-suave);
+  line-height: 1.7;
+}
+
+/* ---------- Diáconos ---------- */
+.equipo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.equipo__persona {
+  padding: 1.75rem 1.25rem;
+  border-radius: 18px;
+  background: var(--blanco);
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(11, 42, 99, 0.08);
+  transition: transform var(--transicion);
+}
+
+.equipo__persona:hover {
+  transform: translateY(-4px);
+}
+
+.equipo__persona .equipo__foto {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.equipo__persona .equipo__foto.pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.equipo__nombre {
+  font-size: 1.1rem;
+}
+
+.equipo__cargo {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--azul-medio);
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 760px) {
+  .pastores {
+    gap: 2.5rem;
+  }
+
+  .matrimonio__info {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .matrimonio .matrimonio__foto img,
+  .matrimonio .matrimonio__foto .pendiente {
+    min-height: 0;
+  }
+
+  /* Diáconos: dos por fila y fotos un poco más chicas */
+  /* flex en vez de grid para que el último, si queda solo, se centre */
+  .equipo__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .equipo__persona {
+    width: calc(50% - 0.5rem);
+  }
+
+  .equipo__persona {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .equipo__persona .equipo__foto {
+    width: 88px;
+    height: 88px;
+  }
+
+  /* En celular la placa no sale de la foto */
+  .pastores__placa {
+    right: 12px;
+    bottom: 12px;
+  }
+}
