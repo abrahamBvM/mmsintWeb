@@ -7,7 +7,7 @@
 // y luego:  foto: fotoPastores,
 // Si no hay foto (foto: null), se muestra un recuadro "pendiente".
 // =========================================================
-import fotopastores from '../assets/pastorMauricio-PastoraLissette.jpeg'
+import fotopastores from '../assets/PastorMauricio-PastoraLissette.jpeg'
 import FotoElias from '../assets/Diaconos/Elias.jpg'
 import FotoAbraham from '../assets/Diaconos/Abraham.jpg'
 //import FotoBenjamin from '../assets/Diaconos/Benjamin.jpg'
