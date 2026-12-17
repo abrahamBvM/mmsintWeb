@@ -18,8 +18,8 @@
 //   import jovenes1 from '../assets/departamentos/jovenes-1.jpg'
 // y úsalas:  foto: fotoJovenes,   galeria: [jovenes1, jovenes2, ...],
 // =========================================================
-import danzabanner from '../assets/banners/danza.png'
-import alabanzabanner from '../assets/banners/alabanza.jpg'
+import danzabanner from '../assets/Banners/danza.png'
+import alabanzabanner from '../assets/Banners/alabanza.jpg'
 import fotoLiderMujeres1 from '../assets/Lideres/BarbaraRojas.jpg'
 //import fotoLiderMujeres2 from '../assets/Lideres/DelfinaMoya.jpeg'
 import fotoLiderNiños from '../assets/Lideres/PastoraLissetteMoreno.jpg'
