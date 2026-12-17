@@ -1,0 +1,152 @@
+/* ================= PERFIL DE TIKTOK ================= */
+.tiktok-perfil {
+  position: relative;
+  flex: 2 1 480px;
+  min-width: 0;
+  min-height: 440px; /* espacio reservado mientras carga, para que la página no "salte" */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tiktok-perfil--listo {
+  min-height: 0;
+}
+
+/* Que la tarjeta de TikTok use todo el ancho disponible */
+.tiktok-perfil .tiktok-embed,
+.tiktok-perfil iframe {
+  width: 100% !important;
+  border-radius: 12px;
+}
+
+/* Mientras carga, la tarjeta de TikTok queda oculta (se ve la nuestra) */
+.tiktok-perfil .tiktok-embed {
+  visibility: hidden;
+}
+
+/* Cuando está lista, aparece suavemente */
+.tiktok-perfil--listo .tiktok-embed {
+  visibility: visible;
+  animation: tiktok-aparecer 0.5s ease-out;
+}
+
+@keyframes tiktok-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Pantalla de carga propia ---------- */
+.tiktok-carga {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.75rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tiktok-carga__perfil {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tiktok-carga__bloque.tiktok-carga__avatar {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 50% !important;
+}
+
+.tiktok-carga__lineas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tiktok-carga__videos {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.tiktok-carga__videos .tiktok-carga__bloque {
+  height: 100%;
+  min-height: 150px;
+}
+
+/* Cada bloque gris con un brillo que lo recorre */
+.tiktok-carga__bloque {
+  display: block;
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(27, 222, 250, 0.16) 50%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: tiktok-brillo 1.4s ease-in-out infinite;
+}
+
+@keyframes tiktok-brillo {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.tiktok-carga__texto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tiktok-perfil--vacio {
+  min-height: 0;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* En celular: 2 miniaturas por fila en la pantalla de carga */
+@media (max-width: 760px) {
+  .tiktok-perfil {
+    min-height: 420px;
+  }
+
+  .tiktok-carga__videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tiktok-carga__videos .tiktok-carga__bloque:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiktok-carga__bloque,
+  .tiktok-perfil--listo .tiktok-embed {
+    animation: none;
+  }
+}

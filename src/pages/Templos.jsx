@@ -20,7 +20,7 @@ export default function Templos() {
     >
       <section className="seccion">
         <div className="contenedor templos">
-          {/* 1. Templo principal */}
+          
           <article className="templo-principal">
             <div className="templo-principal__foto">
               {t.foto ? (

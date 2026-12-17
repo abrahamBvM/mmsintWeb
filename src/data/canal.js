@@ -19,7 +19,7 @@ export const canal = {
   bajada: 'En las redes y en las calles: para quien no puede asistir, para quien está lejos y para quien aún no lo conoce.',
 
   // Enlace a TikTok (por defecto, el de src/data/sitio.js)
-  tiktok: sitio.redes.tiktok,
+  tiktok: 'https://www.tiktok.com/@mmsi.canal',
 
   // ---------- ¿Qué es Canal? ----------
   queEs: {
@@ -45,6 +45,11 @@ export const canal = {
       items: ['Ferias, persas, metros y plazas', 'Entrega de folletos y la Palabra', 'Oración y conversación con cada persona'],
     },
   ],
+
+    // Qué mostrar al lado de los horarios:
+  //   'perfil' → tarjeta oficial de TikTok con los últimos videos (automática)
+  //   'videos' → los videos que pongas abajo en "videos" (elegidos a mano)
+  modoTiktok: 'perfil',
 
   lives: [
     { dia: 'Lunes', hora: '22:00' },
