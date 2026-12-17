@@ -8,9 +8,9 @@
 // y luego:  foto: fotoAuditorio,
 // =========================================================
 import { sitio } from './sitio.js'
+import FotoAuditorioPrincipal from '../assets/auditorio_principal.jpg'
 
 export const templos = {
-  // Foto de la cabecera. null = usa la foto del culto.
   cabecera: null,
 
   bajada: 'Te esperamos con las puertas abiertas.',
@@ -18,31 +18,21 @@ export const templos = {
   principal: {
     nombre: 'Auditorio Principal',
     etiqueta: 'Templo principal',
-    foto: null,
+    foto: FotoAuditorioPrincipal,
     direccion: sitio.direccion,
     mapa: sitio.mapa,
     whatsapp: sitio.whatsappOracion,
     horarios: sitio.horarios,
   },
 
-  // Muestra un mapa de Google con la dirección del templo principal
   mostrarMapa: true,
 
-  // Otras sedes. Si no hay, deja la lista vacía y la sección no aparece.
-  // Ejemplo de una sede:
-  // {
-  //   nombre: 'Sede Puente Alto',
-  //   direccion: 'Calle 123, Puente Alto',
-  //   horarios: 'Domingos 11:00 hrs',
-  //   mapa: 'https://maps.app.goo.gl/...',
-  //   foto: null,
-  // },
   sedes: [
     {
       nombre: '[Nombre de la sede 2]',
       direccion: '[Dirección, comuna]',
       horarios: '[Días y horarios, ej: Domingos 11:00 hrs]',
-      mapa: '#', // enlace de Google Maps (Compartir → Copiar enlace)
+      mapa: '#', 
       foto: null,
     },
     {

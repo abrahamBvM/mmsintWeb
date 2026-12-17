@@ -20,7 +20,7 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 67% center;  
+  object-position: 0% 0%;
   border-radius: 24px;
 }
 
