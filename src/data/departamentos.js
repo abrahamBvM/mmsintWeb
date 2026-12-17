@@ -18,8 +18,15 @@
 //   import jovenes1 from '../assets/departamentos/jovenes-1.jpg'
 // y úsalas:  foto: fotoJovenes,   galeria: [jovenes1, jovenes2, ...],
 // =========================================================
-import danzabanner from '../assets/Banners/danza.png'
-import alabanzabanner from '../assets/Banners/alabanza.jpg'
+import danzabanner from '../assets/banners/danza.png'
+import alabanzabanner from '../assets/banners/alabanza.jpg'
+import fotoLiderMujeres1 from '../assets/Lideres/BarbaraRojas.jpg'
+//import fotoLiderMujeres2 from '../assets/Lideres/DelfinaMoya.jpeg'
+import fotoLiderNiños from '../assets/Lideres/PastoraLissetteMoreno.jpg'
+import fotoLiderMisericordia from '../assets/Lideres/PaolaDunstan.jpg'
+import fotoLiderProducción from '../assets/Diaconos/Elias.jpg'
+import fotoLiderProtocolo from '../assets/Lideres/PaolaDunstan.jpg'
+import fotoLiderAlabanza from '../assets/Diaconos/Abraham.jpg'
 
 export const departamentos = [
   {
@@ -28,14 +35,14 @@ export const departamentos = [
     resumen: 'Pre adolescentes y jóvenes. Descripción POR DEFINIR.',
     lema: '[Frase que identifique al grupo, su lema o versículo]',
     foto: null,
-    cuando: '[Sábados 18:00 hrs]',
-    donde: '[Auditorio Principal]',
-    paraQuien: '[Pre adolescentes y jóvenes, 12 a 25 años]',
+    cuando: 'Sábados 18:00 hrs',
+    donde: 'Auditorio Principal',
+    paraQuien: '[Para quién]',
     descripcion: [
       '[Misión del departamento: qué hacen, qué buscan y cómo se vive una reunión.]',
       '[Segundo párrafo: actividades habituales, retiros, campamentos, servicio.]',
     ],
-    lider: { nombre: '[Nombre del líder]', foto: null, whatsapp: '' },
+    lider: { nombre: 'Benjamín Barrera', foto: null, whatsapp: '' },
     galeria: [],
   },
   {
@@ -45,10 +52,13 @@ export const departamentos = [
     lema: '[Lema o versículo]',
     foto: null,
     cuando: '[Día y hora]',
-    donde: '[Lugar]',
+    donde: 'Auditorio Principal',
     paraQuien: '[Para quién]',
     descripcion: ['[Misión del departamento.]', '[Actividades habituales.]'],
-    lider: { nombre: '[Nombre de la líder]', foto: null, whatsapp: '' },
+    lideres: [
+      { nombre: 'Bárbara Rojas', foto: fotoLiderMujeres1, whatsapp: '' },
+      { nombre: 'Delfina Moya', foto: null, whatsapp: '' },
+    ],
     galeria: [],
   },
   {
@@ -58,10 +68,10 @@ export const departamentos = [
     lema: '[Lema o versículo]',
     foto: null,
     cuando: '[Día y hora]',
-    donde: '[Lugar]',
+    donde: 'Auditorio Principal',
     paraQuien: '[Edades]',
     descripcion: ['[Misión del departamento.]', '[Actividades habituales.]'],
-    lider: { nombre: '[Nombre del líder]', foto: null, whatsapp: '' },
+    lider: { nombre: 'Pastora Lissette Moreno', foto: fotoLiderNiños, whatsapp: '' },
     galeria: [],
   },
   {
@@ -71,10 +81,10 @@ export const departamentos = [
     lema: '[Lema o versículo]',
     foto: null,
     cuando: '[Día y hora]',
-    donde: '[Lugar]',
+    donde: 'Auditorio Principal',
     paraQuien: '[Para quién]',
     descripcion: ['[Misión del departamento.]', '[Actividades habituales.]'],
-    lider: { nombre: '[Nombre del líder]', foto: null, whatsapp: '' },
+    lider: { nombre: 'Paola Dunstan', foto: fotoLiderMisericordia, whatsapp: '' },
     galeria: [],
   },
   {
@@ -85,10 +95,13 @@ export const departamentos = [
     foto: alabanzabanner,
     posicionFoto: 'center 58%',
     cuando: '[Día y hora de ensayo]',
-    donde: '[Lugar]',
+    donde: 'Auditorio Principal',
     paraQuien: '[Para quién]',
     descripcion: ['[Misión del departamento.]', '[Actividades habituales.]'],
-    lider: { nombre: '[Nombre del líder]', foto: null, whatsapp: '' },
+    lideres: [
+      { nombre: 'Abraham Barrera', foto: fotoLiderAlabanza, whatsapp: '' },
+      { nombre: 'Benjamín Barrera', foto: null, whatsapp: '' },
+    ],
     galeria: [],
   },
   {
@@ -98,10 +111,10 @@ export const departamentos = [
     lema: '[Lema o versículo]',
     foto: null,
     cuando: '[Día y hora]',
-    donde: '[Lugar]',
+    donde: 'Auditorio Principal',
     paraQuien: '[Para quién]',
     descripcion: ['[Misión del departamento: cafetería, servidores, etc.]', '[Actividades habituales.]'],
-    lider: { nombre: '[Nombre del líder]', foto: null, whatsapp: '' },
+    lider: { nombre: 'Pastor Jonathan Barrera', foto: null, whatsapp: '' },
     galeria: [],
   },
   {
@@ -111,10 +124,10 @@ export const departamentos = [
     lema: '[Lema o versículo]',
     foto: null,
     cuando: '[Día y hora]',
-    donde: '[Lugar]',
+    donde: 'Auditorio Principal',
     paraQuien: '[Para quién]',
     descripcion: ['[Misión del departamento: sonido, transmisión, diseño, etc.]', '[Actividades habituales.]'],
-    lider: { nombre: '[Nombre del líder]', foto: null, whatsapp: '' },
+    lider: { nombre: 'Elías Barrera', foto: fotoLiderProducción, whatsapp: '' },
     galeria: [],
   },
     {
@@ -125,10 +138,10 @@ export const departamentos = [
     foto: danzabanner,
     posicionFoto: 'center 90%',
     cuando: '[Día y hora]',
-    donde: '[Lugar]',
+    donde: 'Auditorio Principal',
     paraQuien: '[Para quién]',
     descripcion: ['[Misión del departamento: sonido, transmisión, diseño, etc.]', '[Actividades habituales.]'],
-    lider: { nombre: '[Nombre del líder]', foto: null, whatsapp: '' },
+    lider: { nombre: 'Pastora Carla Fuentes', foto: null, whatsapp: '' },
     galeria: [],
   },
     {
@@ -138,10 +151,10 @@ export const departamentos = [
     lema: '[Lema o versículo]',
     foto: null,
     cuando: '[Día y hora]',
-    donde: '[Lugar]',
+    donde: 'Auditorio Principal',
     paraQuien: '[Para quién]',
     descripcion: ['[Misión del departamento: sonido, transmisión, diseño, etc.]', '[Actividades habituales.]'],
-    lider: { nombre: '[Nombre del líder]', foto: null, whatsapp: '' },
+    lider: { nombre: 'Paola Dunstan', foto: fotoLiderProtocolo, whatsapp: '' },
     galeria: [],
   },
 ]

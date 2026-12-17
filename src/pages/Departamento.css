@@ -104,6 +104,33 @@
   background: var(--blanco);
 }
 
+.depto__lideres {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.depto__lider-persona {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.depto__lider-persona:not(:only-child) {
+  max-width: 150px;
+}
+
+.depto__lider-cargo {
+  margin-bottom: -0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+}
+
 .depto__lider-nombre {
   font-size: 1.15rem;
   font-weight: 800;
