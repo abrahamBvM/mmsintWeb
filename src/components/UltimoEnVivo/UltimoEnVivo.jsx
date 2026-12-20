@@ -24,7 +24,6 @@ export default function UltimoEnVivo() {
   const [video, setVideo] = useState(null)
   const [estado, setEstado] = useState('cargando') // 'cargando' | 'listo' | 'error'
 
-  // Se ejecuta una vez, al mostrar el componente
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}ultimo-en-vivo.json`, { cache: 'no-cache' })
       .then((respuesta) => {

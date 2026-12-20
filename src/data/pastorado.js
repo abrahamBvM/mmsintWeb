@@ -1,7 +1,7 @@
 import fotoPastoresPrincipales from '../assets/PastorMauricio-PastoraLissette.jpeg'
 import FotoElias from '../assets/Diaconos/Elias.jpg'
 import FotoAbraham from '../assets/Diaconos/Abraham.jpg'
-//import FotoBenjamin from '../assets/Diaconos/Benjamin.jpg'
+import FotoBenjamin from '../assets/Diaconos/Benjamin.jpg'
 import fotoEquipoPastoral from '../assets/pastorJonathan_pastoraCarla.jpg'
 
 export const pastorado = {
@@ -15,10 +15,13 @@ export const pastorado = {
     foto: fotoPastoresPrincipales,
     mensaje: {
       antetitulo: 'Un mensaje de nuestros pastores',
-      titulo: '[Título del mensaje pastoral]',
+      titulo: 'Una iglesia para crecer y servir',
       parrafos: [
-        '[Saludo y mensaje de los pastores a quien visita la página: quiénes son, su llamado y la visión que tienen para la iglesia.]',
-        '[Segundo párrafo.]',
+        '¡Bienvenido a Monte Sinaí! Somos Mauricio Barrera y Lissette Moreno. Nos alegra que estés aquí.\
+        Jesús nos llamó a alimentar, cuidar y proteger a las personas que nos ha confiado.\
+        Por eso enseñamos la Palabra y te acompañamos para que crezcas en tu relación con Dios y te prepares para servir, compartiendo con otros lo que has recibido.',
+        'Somos parte del cuerpo de Cristo. Junto a otras iglesias, queremos extender el Reino de Dios y ayudar a más personas a seguir a Jesús.\
+        Si un día nos visitas, nos encantará conocerte.',
       ],
       firma: '[Firma de los pastores]',
     },
@@ -28,7 +31,9 @@ export const pastorado = {
     {
       nombres: 'Jonathan Barrera y Carla Fuentes',
       cargo: 'Pastores',
-      texto: '[Una o dos líneas sobre ellos: su servicio en la iglesia, áreas a cargo, etc.]',
+      texto: 'Jonathan Barrera y Carla Fuentes son fundadores, directores y pastores de Ministerios Monte Sinaí Internacional,\
+      con una trayectoria de servicio que ha guiado a muchos a la fe en Jesucristo.\
+      Son pastores visionarios que trabajan junto a las nuevas generaciones, y como iglesia los honramos por su fidelidad desde los inicios y el legado que han dejado.',
       foto: fotoEquipoPastoral,
     },
   ],
@@ -36,6 +41,6 @@ export const pastorado = {
   diaconos: [
     { nombre: 'Abraham Barrera', cargo: 'Diácono', foto: FotoAbraham },
     { nombre: 'Elías Barrera', cargo: 'Diácono', foto: FotoElias },
-    { nombre: 'Benjamín Barrera', cargo: 'Diácono', foto: null },
+    { nombre: 'Benjamín Barrera', cargo: 'Diácono', foto: FotoBenjamin },
   ],
 }

@@ -1,0 +1,63 @@
+.youtube-live-player {
+  width: 100%;
+  color: var(--texto);
+}
+
+.youtube-live-player__heading {
+  margin-bottom: 0.75rem;
+  color: var(--azul-oscuro);
+  font-size: 1.25rem;
+}
+
+.youtube-live-player__embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: #000;
+  box-shadow: var(--sombra);
+}
+
+.youtube-live-player__embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.youtube-live-player__video-title {
+  margin-top: 0.75rem;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.youtube-live-player__status {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--fondo-suave);
+  color: var(--texto-suave);
+}
+
+.youtube-live-player__status--loading {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  animation: youtube-live-player-pulse 1.4s ease-in-out infinite;
+}
+
+.youtube-live-player__status--error {
+  color: var(--azul-oscuro);
+}
+
+@keyframes youtube-live-player-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .youtube-live-player__status--loading {
+    animation: none;
+  }
+}

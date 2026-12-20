@@ -26,6 +26,7 @@
   font-size: 1.05rem;
   line-height: 1.75;
   color: var(--texto-suave);
+  text-align: justify;
 }
 
 .canal__centrado {
