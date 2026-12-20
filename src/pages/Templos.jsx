@@ -1,6 +1,6 @@
 // PÁGINA NUESTROS TEMPLOS
 // Los textos están en src/data/templos.js
-import { FaMapMarkerAlt, FaWhatsapp, FaDirections } from 'react-icons/fa'
+import { FaMapMarkerAlt, FaWhatsapp, FaDirections, FaUser } from 'react-icons/fa'
 import PaginaBase from '../components/PaginaBase/PaginaBase.jsx'
 import { templos } from '../data/templos.js'
 import './Templos.css'
@@ -86,6 +86,30 @@ export default function Templos() {
                       <h3>{s.nombre}</h3>
                       <p className="sede__direccion">{s.direccion}</p>
                       <p className="sede__horarios">{s.horarios}</p>
+                      {s.pastores?.length > 0 && (
+                        <ul className="sede__pastores">
+                          {s.pastores.map((p) => (
+                            <li key={p.nombre} className="sede__pastor">
+                              {p.foto ? (
+                                <img
+                                  className="sede__pastor-foto"
+                                  src={p.foto}
+                                  alt={p.nombre}
+                                  loading="lazy"
+                                  style={p.posicionFoto ? { objectPosition: p.posicionFoto } : undefined}
+                                />
+                              ) : (
+                                <span className="sede__pastor-foto sede__pastor-foto--vacia">
+                                  <FaUser aria-hidden="true" />
+                                </span>
+                              )}
+                              <span className="sede__pastor-nombre">{p.nombre}</span>
+                              {p.cargo && <span className="sede__pastor-cargo">{p.cargo}</span>}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      
                       {s.mapa && (
                         <a className="sede__enlace" href={s.mapa} target="_blank" rel="noopener noreferrer">
                           Cómo llegar →

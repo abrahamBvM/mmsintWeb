@@ -210,6 +210,58 @@
   color: var(--azul-oscuro);
 }
 
+/* ---------- Pastores de cada sede ---------- */
+.sede__pastores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0.8rem 0 0.4rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid rgba(11, 42, 99, 0.08);
+  list-style: none;
+}
+
+.sede__pastor {
+  flex: 1 1 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.sede__pastor-foto {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 3px solid var(--blanco);
+  box-shadow: 0 6px 16px rgba(11, 42, 99, 0.15);
+}
+
+.sede__pastor-foto--vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fondo-suave);
+  color: var(--azul-medio);
+  font-size: 2rem;
+}
+
+.sede__pastor-nombre {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.sede__pastor-cargo {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
 /* ================= CELULAR ================= */
 @media (max-width: 760px) {
   .templo-principal__foto {
