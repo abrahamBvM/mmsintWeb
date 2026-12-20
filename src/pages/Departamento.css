@@ -55,6 +55,7 @@
 .depto__texto {
   flex: 2 1 460px;
   min-width: 0;
+  text-align: justify;
 }
 
 .depto__texto p {

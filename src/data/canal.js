@@ -25,7 +25,10 @@ export const canal = {
   queEs: {
     titulo: 'Un espacio para mostrar a Jesús, donde sea que estés',
     texto:
-      'descripcion',
+      'Canal es un medio evangelístico de Ministerios Monte Sinaí Internacional. Su equipo prepara y comparte transmisiones,\
+      mensajes bíblicos y contenidos en video a través de redes sociales y plataformas digitales.\
+      Con ese trabajo busca acercar el evangelio a quienes no pueden estar en la iglesia o están conociendo a Jesús por primera vez.\
+      El equipo trabaja unido y cuida que lo que comparte sea fiel al evangelio y coherente con lo que cree el ministerio.',
     versiculo: 'Id por todo el mundo y predicad el evangelio a toda criatura.',
     cita: 'Marcos 16:15',
   },

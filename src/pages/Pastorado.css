@@ -83,6 +83,7 @@
   font-size: 1.05rem;
   line-height: 1.75;
   color: var(--texto-suave);
+  text-align: justify;
 }
 
 .pastores__firma {
@@ -177,6 +178,7 @@
 .matrimonio__texto {
   color: var(--texto-suave);
   line-height: 1.7;
+  text-align: justify;
 }
 
 /* ---------- Diáconos ---------- */
