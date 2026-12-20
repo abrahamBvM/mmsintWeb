@@ -3,12 +3,26 @@
 // El templo principal usa los datos de src/data/sitio.js
 // (dirección, mapa, WhatsApp y horarios), así no se repiten.
 //
-// FOTOS: guárdalas en src/assets/templos/ e impórtalas arriba, por ejemplo:
+// FOTOS DE TEMPLOS: guárdalas en src/assets/templos/ e impórtalas arriba:
 //   import fotoAuditorio from '../assets/templos/auditorio.jpg'
 // y luego:  foto: fotoAuditorio,
+//
+// FOTOS DE PASTORES: guárdalas en src/assets/pastores/ (~400px, minúsculas,
+// sin tildes ni ñ) e impórtalas arriba:
+//   import fotoPastorRios from '../assets/pastores/rios-pastor.jpg'
+// y luego dentro de pastores:  foto: fotoPastorRios,
+// Si la cara queda cortada, agrega:  posicionFoto: 'center 20%',
 // =========================================================
 import { sitio } from './sitio.js'
 import FotoAuditorioPrincipal from '../assets/auditorio_principal.jpg'
+import FotoPastor1 from '../assets/OtrosPastores/pastorJuanMatamala.jpeg'
+import FotoPastora1 from '../assets/OtrosPastores/pastoraKarinGho.jpeg'
+import FotoPastor2 from '../assets/OtrosPastores/pastorMichaelCaceres.jpeg'
+import FotoPastora2 from '../assets/OtrosPastores/pastoraGisselleVega.jpeg'
+import FotoIglesia1 from '../assets/ministeriokairos.jpg'
+import FotoIglesia2 from '../assets/ministeriokairos.jpg'
+
+
 
 export const templos = {
   cabecera: null,
@@ -29,18 +43,26 @@ export const templos = {
 
   sedes: [
     {
-      nombre: '[Nombre de la sede 2]',
-      direccion: '[Dirección, comuna]',
-      horarios: '[Días y horarios, ej: Domingos 11:00 hrs]',
-      mapa: '#', 
+      nombre: 'Ministerio Evangelístico Ríos de Agua Viva',
+      direccion: 'Bernardo O\'\Higgins 497, Río Claro',
+      horarios: 'Miércoles - Viernes / 19:00 hrs (Verano) 18:00 hrs (Invierno)',
+      mapa: 'https://maps.app.goo.gl/eP7PD9nWNHqFhqr46',
       foto: null,
+      pastores: [
+        { nombre: 'Juan Matamala', cargo: 'Pastor', foto: FotoPastor1 },
+        { nombre: 'Karin Gho', cargo: 'Pastora', foto: FotoPastora1 },
+      ],
     },
     {
-      nombre: '[Nombre de la sede 3]',
-      direccion: '[Dirección, comuna]',
-      horarios: '[Días y horarios]',
-      mapa: '#',
-      foto: null,
+      nombre: 'Ministerio Evangelístico Kairós',
+      direccion: 'Calle Quezada con esquina Chorrillos 125, Yumbel',
+      horarios: 'Miércoles - Sábados / 19:00 hrs',
+      mapa: 'https://maps.app.goo.gl/8GJ5QTY5jfZyfbNcA',
+      foto: FotoIglesia2,
+      pastores: [
+        { nombre: 'Michael Cáceres', cargo: 'Pastor', foto: FotoPastor2 },
+        { nombre: 'Gisella Vega', cargo: 'Pastora', foto: FotoPastora2 },
+      ],
     },
   ],
 }

@@ -6,13 +6,18 @@ export default function TikTokPerfil({ enlace }) {
   // Del enlace se saca el nombre de usuario (lo que va después de @)
   const usuario = enlace?.match(/@([^/?#]+)/)?.[1]
 
+  if (!usuario) {
+    return <div className="tiktok-perfil tiktok-perfil--vacio">Falta el enlace de TikTok</div>
+  }
+
+  return <PerfilTikTok key={usuario} usuario={usuario} />
+}
+
+function PerfilTikTok({ usuario }) {
   const [listo, setListo] = useState(false) // true cuando la tarjeta de TikTok terminó de cargar
   const contenedor = useRef(null) // referencia al div, para buscar el iframe que inserta TikTok
 
   useEffect(() => {
-    if (!usuario) return
-    setListo(false)
-
     // 1. TikTok necesita su propio script (embed.js) para convertir el bloque en la tarjeta
     const script = document.createElement('script')
     script.src = 'https://www.tiktok.com/embed.js'
@@ -48,10 +53,6 @@ export default function TikTokPerfil({ enlace }) {
       clearTimeout(respaldo)
     }
   }, [usuario])
-
-  if (!usuario) {
-    return <div className="tiktok-perfil tiktok-perfil--vacio">Falta el enlace de TikTok</div>
-  }
 
   return (
     <div ref={contenedor} className={`tiktok-perfil ${listo ? 'tiktok-perfil--listo' : ''}`}>
