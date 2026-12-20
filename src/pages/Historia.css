@@ -17,6 +17,7 @@
   font-size: 1.05rem;
   line-height: 1.75;
   color: var(--texto-suave);
+  text-align: justify;
 }
 
 .historia__versiculo {
@@ -128,6 +129,7 @@
   font-size: 0.95rem;
   line-height: 1.65;
   color: var(--texto-suave);
+  text-align: justify;
 }
 
 .hito__foto img,
