@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom'
 import { FaTiktok, FaWhatsapp, FaPlay, FaMapMarkerAlt } from 'react-icons/fa'
 import { canal } from '../data/canal.js'
+import TikTokPerfil from '../components/TikTokPerfil/TikTokPerfil.jsx'
 import fotoPorDefecto from '../assets/culto.jpg'
 import logoCanal from '../assets/canal-logo.webp'
 import '../components/PaginaBase/PaginaBase.css'
@@ -28,7 +29,7 @@ export default function Canal() {
               <a className="boton boton--primario" href={canal.tiktok} target="_blank" rel="noopener noreferrer">
                 <FaTiktok /> Síguenos en TikTok
               </a>
-              <a className="boton boton--secundario" href="#sumate">
+              <a className="boton boton--secundario" href="mmsintWeb/#/?seccion=contacto">
                 Súmate a Canal
               </a>
             </div>
@@ -99,22 +100,29 @@ export default function Canal() {
             </a>
           </div>
 
-          <div className="canal__videos">
-            {videos.map((v, i) =>
-              v ? (
-                <a key={i} className="canal__video" href={v.url} target="_blank" rel="noopener noreferrer" aria-label={`Ver video ${i + 1} en TikTok`}>
-                  <img src={v.portada} alt="" loading="lazy" />
-                  <span className="canal__play" aria-hidden="true">
-                    <FaPlay />
-                  </span>
-                </a>
-              ) : (
-                <div key={i} className="canal__video canal__video--vacio">
-                  Video reciente
-                </div>
-              ),
-            )}
-          </div>
+          {canal.modoTiktok === 'perfil' ? (
+            <TikTokPerfil enlace={canal.tiktok} />
+          ) : (
+            <div className="canal__videos">
+              {videos.map((id, i) =>
+                id ? (
+                  <div key={id} className="canal__video">
+                    <iframe
+                      src={`https://www.tiktok.com/player/v1/${id}`}
+                      title={`Video de TikTok ${i + 1}`}
+                      loading="lazy"
+                      allow="fullscreen; encrypted-media; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                ) : (
+                  <div key={i} className="canal__video canal__video--vacio">
+                    Video reciente
+                  </div>
+                ),
+              )}
+            </div>
+          )}
         </div>
       </section>
 

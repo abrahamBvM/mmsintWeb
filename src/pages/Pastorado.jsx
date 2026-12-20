@@ -1,5 +1,3 @@
-// PÁGINA PASTORADO
-// Los textos y fotos están en src/data/pastorado.js
 import PaginaBase from '../components/PaginaBase/PaginaBase.jsx'
 import { pastorado } from '../data/pastorado.js'
 import './Pastorado.css'
@@ -15,7 +13,6 @@ export default function Pastorado() {
       imagen={pastorado.cabecera}
       envolver={false}
     >
-      {/* 1. Pastores principales + mensaje */}
       <section className="seccion">
         <div className="contenedor pastores">
           <div className="pastores__foto">
@@ -71,7 +68,6 @@ export default function Pastorado() {
         </section>
       )}
 
-      {/* 3. Diáconos */}
       {pastorado.diaconos.length > 0 && (
         <section className="seccion">
           <div className="contenedor">
@@ -82,7 +78,9 @@ export default function Pastorado() {
               {pastorado.diaconos.map((persona, i) => (
                 <article key={i} className="equipo__persona">
                   {persona.foto ? (
-                    <img className="equipo__foto" src={persona.foto} alt={persona.nombre} loading="lazy" />
+                    <div className="equipo__foto equipo__marco">
+                      <img src={persona.foto} alt={persona.nombre} loading="lazy" />
+                    </div>
                   ) : (
                     <div className="equipo__foto pendiente">Foto</div>
                   )}

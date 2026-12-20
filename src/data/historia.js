@@ -7,6 +7,7 @@
 // y luego en el hito:  imagen: fotoPrimerTemplo,
 // Si un hito no tiene foto (imagen: null), se muestra un recuadro "pendiente".
 // =========================================================
+import fotoComienzos from '../assets/comienzos.png'
 
 export const historia = {
   // Foto de la cabecera de esta página. null = usa la foto del culto.
@@ -32,8 +33,22 @@ export const historia = {
       anio: '2008',
       titulo: 'Los primeros pasos',
       texto: 'El 31 de mayo de 2008 abrimos las puertas de una pequeña iglesia en Av. Lo Martínez 942, comuna de El Bosque.',
-      imagen: null,
+      imagen: fotoComienzos,
       antigua: true,
+    },
+     {
+      anio: '2014',
+      titulo: 'Templo propio',
+      texto: 'En 2014, Monte Sinaí vivió un momento decisivo para su historia. Ese año se concretó la compra del terreno ubicado en Avenida Lo Martínez 942. Fue un paso de fe que abrió una nueva etapa para el ministerio y marcó su crecimiento hasta hoy.',
+      imagen: fotoComienzos,
+      imagen: null,
+    },
+    {
+      anio: '2015',
+      titulo: 'Crecimiento',
+      texto: 'En 2015 dimos el siguiente paso: comenzamos a construir el templo que hoy es nuestra casa. Hasta entonces, nos reuníamos en un espacio de apenas cuatro metros por ocho. La construcción abrió una nueva etapa para Monte Sinaí y marcó el comienzo de la ampliación de nuestra casa central.',
+      imagen: fotoComienzos,
+      imagen: null,
     },
     {
       anio: '2019',

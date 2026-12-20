@@ -3,12 +3,15 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-    "scripts": {
+  "scripts": {
     "youtube": "node --env-file-if-exists=.env scripts/ultimo-en-vivo.mjs",
     "predev": "npm run youtube",
     "dev": "vite",
     "prebuild": "npm run youtube",
     "build": "vite build",
+    "test": "node --test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -18,7 +21,12 @@
     "react-router-dom": "^7.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
     "vite": "^7.0.0"
   }
 }

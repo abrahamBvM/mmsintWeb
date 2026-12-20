@@ -11,8 +11,8 @@
 // Si falla, NO detiene la página: se muestra una tarjeta de respaldo.
 // =========================================================
 import { mkdir, writeFile } from 'node:fs/promises'
+import { YOUTUBE_CHANNEL_ID } from '../src/data/youtube.js'
 
-const CANAL_ID = 'UCnYhJpusSnW8AAgcB2qIwPg'
 const CLAVE = process.env.YOUTUBE_API_KEY?.trim()
 const CARPETA = new URL('../public/', import.meta.url)
 const SALIDA = new URL('ultimo-en-vivo.json', CARPETA)
@@ -34,7 +34,7 @@ async function pedir(recurso, parametros) {
 async function idsDesdeListaEnVivo() {
   const datos = await pedir('playlistItems', {
     part: 'contentDetails',
-    playlistId: 'UULV' + CANAL_ID.slice(2),
+    playlistId: 'UULV' + YOUTUBE_CHANNEL_ID.slice(2),
     maxResults: 5,
   })
   return datos.items.map((item) => item.contentDetails.videoId)
@@ -44,7 +44,7 @@ async function idsDesdeListaEnVivo() {
 async function idsDesdeBusqueda() {
   const datos = await pedir('search', {
     part: 'id',
-    channelId: CANAL_ID,
+    channelId: YOUTUBE_CHANNEL_ID,
     eventType: 'completed',
     type: 'video',
     order: 'date',
@@ -78,6 +78,7 @@ async function main() {
 
   const m = video.snippet.thumbnails
   const resultado = {
+    channelId: YOUTUBE_CHANNEL_ID,
     id: video.id,
     titulo: video.snippet.title,
     fecha: video.liveStreamingDetails?.actualStartTime || video.snippet.publishedAt,

@@ -14,11 +14,14 @@ export default function Departamento() {
 
   if (!depto) return <NoEncontrada />
 
-  const { lider } = depto
+  const { lider } = depto 
+  const lideres = depto.lideres || [depto.lider]
+  // Para "Quiero participar" se usa el primer líder que tenga WhatsApp
+  const contacto = lideres.find((l) => l.whatsapp)
 
   // "Quiero participar": al WhatsApp del líder si hay número; si no, al formulario de contacto
   const mensaje = encodeURIComponent(`Hola, quiero participar en el departamento de ${depto.nombre}`)
-  const botonParticipar = lider.whatsapp ? (
+  const botonParticipar = contacto ? (
     <a className="boton boton--azul" href={`https://wa.me/${lider.whatsapp}?text=${mensaje}`} target="_blank" rel="noopener noreferrer">
       <FaWhatsapp /> Quiero participar
     </a>
@@ -44,6 +47,7 @@ export default function Departamento() {
       titulo={depto.nombre}
       bajada={depto.lema}
       imagen={depto.foto}
+      posicion={depto.posicionFoto}
       envolver={false}
     >
       {/* 1. Datos rápidos (se montan sobre el borde de la cabecera) */}
@@ -70,13 +74,19 @@ export default function Departamento() {
           </div>
 
           <aside className="depto__lider">
-            <p className="depto__lider-etiqueta">Líder</p>
-            {lider.foto ? (
-              <img className="depto__lider-foto" src={lider.foto} alt={lider.nombre} />
-            ) : (
-              <div className="depto__lider-foto pendiente">Foto</div>
-            )}
-            <p className="depto__lider-nombre">{lider.nombre}</p>
+            <p className="depto__lider-etiqueta">{lideres.length > 1 ? 'Líderes' : 'Líder'}</p>
+            <div className="depto__lideres">
+              {lideres.map((l) => (
+                <div key={l.nombre} className="depto__lider-persona">
+                  {l.foto ? (
+                    <img className="depto__lider-foto" src={l.foto} alt={l.nombre} />
+                  ) : (
+                    <div className="depto__lider-foto pendiente">Foto</div>
+                  )}
+                  <p className="depto__lider-nombre">{l.nombre}</p>
+                </div>
+              ))}
+            </div>
             {botonParticipar}
           </aside>
         </div>

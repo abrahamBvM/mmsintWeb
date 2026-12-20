@@ -27,11 +27,18 @@ function ListaSubmenu({ items, nivel = 1 }) {
 }
 
 export default function Header() {
-  // "estado": valores que, al cambiar, hacen que React vuelva a dibujar el componente
-  const [menuAbierto, setMenuAbierto] = useState(false) // menú del celular
-  const [submenuAbierto, setSubmenuAbierto] = useState(null) // nombre del submenú abierto
-  const [bajo, setBajo] = useState(false) // true cuando ya bajaste un poco en la página
   const location = useLocation()
+  // "estado": valores que, al cambiar, hacen que React vuelva a dibujar el componente
+  const [estadoMenu, setEstadoMenu] = useState(() => ({
+    locationKey: location.key,
+    menuAbierto: false,
+    submenuAbierto: null,
+  }))
+  const menuAbierto = estadoMenu.locationKey === location.key && estadoMenu.menuAbierto
+  const submenuAbierto = estadoMenu.locationKey === location.key
+    ? estadoMenu.submenuAbierto
+    : null
+  const [bajo, setBajo] = useState(false) // true cuando ya bajaste un poco en la página
 
   // Mientras estás arriba, el header es transparente y flota sobre la foto
   // (el banner en Inicio, la cabecera en las demás páginas)
@@ -45,19 +52,25 @@ export default function Header() {
     return () => window.removeEventListener('scroll', revisar)
   }, [])
 
-  // Al navegar a otra página, cierra los menús
-  useEffect(() => {
-    setMenuAbierto(false)
-    setSubmenuAbierto(null)
-  }, [location])
-
   // Con el menú del celular abierto, bloquea el scroll de la página de fondo
   useEffect(() => {
     document.body.style.overflow = menuAbierto ? 'hidden' : ''
   }, [menuAbierto])
 
+  const actualizarEstadoMenu = (cambios) => {
+    setEstadoMenu((anterior) => {
+      const mismaRuta = anterior.locationKey === location.key
+      return {
+        locationKey: location.key,
+        menuAbierto: mismaRuta ? anterior.menuAbierto : false,
+        submenuAbierto: mismaRuta ? anterior.submenuAbierto : null,
+        ...cambios,
+      }
+    })
+  }
+
   const alternarSubmenu = (label) => {
-    setSubmenuAbierto(submenuAbierto === label ? null : label)
+    actualizarEstadoMenu({ submenuAbierto: submenuAbierto === label ? null : label })
   }
 
   return (
@@ -75,7 +88,7 @@ export default function Header() {
                 <li
                   key={item.label}
                   className={`nav__item ${item.children ? 'nav__item--con-submenu' : ''} ${abierto ? 'nav__item--abierto' : ''}`}
-                  onMouseLeave={() => abierto && setSubmenuAbierto(null)}
+                  onMouseLeave={() => abierto && actualizarEstadoMenu({ submenuAbierto: null })}
                 >
                   {item.children ? (
                     <>
@@ -111,7 +124,7 @@ export default function Header() {
           className="header__hamburguesa"
           aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={menuAbierto}
-          onClick={() => setMenuAbierto(!menuAbierto)}
+          onClick={() => actualizarEstadoMenu({ menuAbierto: !menuAbierto })}
         >
           {menuAbierto ? <FaTimes /> : <FaBars />}
         </button>

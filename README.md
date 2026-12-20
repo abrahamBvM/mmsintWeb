@@ -16,6 +16,7 @@ git clone https://github.com/abrahamBvM/mmsintWeb.git
 cd mmsintWeb
 npm install      # solo la primera vez (o cuando cambie package.json)
 npm run dev      # abre http://localhost:5173/mmsintWeb/
+npm test         # pruebas automatizadas
 ```
 
 Mientras `npm run dev` esté corriendo, cada cambio que guardes se ve al instante en el navegador.
@@ -50,3 +51,28 @@ src/
 ├── pages/            Páginas completas
 └── assets/           Imágenes y videos
 ```
+
+## Reproductor de transmisiones en vivo
+
+El componente `YouTubeLivePlayer` consulta si un canal tiene un directo activo y solo
+entonces carga el reproductor. Ejemplo:
+
+```jsx
+import YouTubeLivePlayer from '../components/YouTubeLivePlayer/YouTubeLivePlayer.jsx'
+import { YOUTUBE_CHANNEL_ID } from '../data/youtube.js'
+
+<YouTubeLivePlayer
+  channelId={YOUTUBE_CHANNEL_ID}
+  title="Transmisión en vivo"
+  cacheTtlMs={5 * 60 * 1000}
+/>
+```
+
+La clave se llama `YOUTUBE_API_KEY`: localmente se configura en `.env` y en GitHub
+Actions como el secreto del mismo nombre. Solo la usa `scripts/ultimo-en-vivo.mjs`
+durante el desarrollo/build; no se incluye en el JavaScript del navegador. El componente
+lee `public/ultimo-en-vivo.json`, no consulta la API por cada visitante. El JSON se
+actualiza al iniciar el desarrollo o el build y, en GitHub Pages, con el despliegue
+programado cada tres horas. `YouTubeLivePlayer` permanece disponible como componente
+reutilizable, pero no está conectado a `UltimoEnVivo`; esta sección sigue mostrando la
+tarjeta de la última transmisión.
