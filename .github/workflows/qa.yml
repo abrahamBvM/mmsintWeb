@@ -1,0 +1,48 @@
+# Ejecuta controles de seguridad, calidad, pruebas y build al entrar código a "qa" y en PRs hacia "qa" o "main".
+name: QA Pipeline
+
+on:
+  pull_request:
+    branches: [qa, main]
+  push:
+    branches: [qa]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa-checks:
+    name: Seguridad y Build (QA)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Auditar dependencias vulnerables
+        run: npm audit --audit-level=high
+
+      - name: Revisar calidad de código (ESLint)
+        run: npm run lint
+
+      - name: Ejecutar pruebas unitarias (Node test)
+        run: npm test
+
+      - name: Verificar compilación (prebuild YouTube + Vite)
+        run: npm run build
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
