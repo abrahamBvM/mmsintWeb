@@ -9,7 +9,7 @@ export const credo = {
   // y pon su nombre aquí:  cabecera: fotoCredo,
   cabecera: null,
 
-  bajada: '[Una línea que presente el credo: por qué estas verdades son la base de la iglesia]',
+  bajada: 'Nuestra fe está edificada sobre la Roca: estas son las verdades que guían nuestro caminar.',
 
   // Tarjetas principales.
   // icono: uno de estos nombres → biblia, dios, cruz, espiritu, corazon, iglesia, oracion, paloma, libro
