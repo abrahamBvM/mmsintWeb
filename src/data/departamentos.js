@@ -34,12 +34,12 @@ export const departamentos = [
   {
     slug: 'jovenes',
     nombre: 'Jóvenes',
-    resumen: 'Pre adolescentes y jóvenes. Descripción POR DEFINIR.',
+    resumen: 'Jóvenes de 14 a 27 años que aprenden juntos a seguir a Jesús y a servir.',
     lema: 'Una familia que crece en Jesús y sirve hoy. « 1 Timoteo 4:12 »',
     foto: null,
     cuando: 'Sábados 18:00 hrs',
     donde: 'Auditorio Principal',
-    paraQuien: 'Desde 14 a 27 años',
+    paraQuien: 'Desde 13 a 27 años',
     descripcion: [
       'El Ministerio Juvenil de Ministerios Monte Sinaí Internacional es una familia donde los jóvenes aprenden juntos a seguir a Jesús.\
       En sus encuentros estudian la Palabra, oran y conversan sobre cómo aplicar el evangelio a sus decisiones y relaciones. ',
@@ -52,7 +52,7 @@ export const departamentos = [
   {
     slug: 'mujeres',
     nombre: 'Mujeres',
-    resumen: 'Descripción POR DEFINIR.',
+    resumen: 'Mujeres que estudian la Palabra, oran y se apoyan en cada etapa de la vida.',
     lema: 'Juntas en la fe, cerca en la vida.',
     foto: null,
     cuando: 'Jueves - 20:00 hrs',
@@ -71,7 +71,7 @@ export const departamentos = [
   {
     slug: 'ninos',
     nombre: 'Niños',
-    resumen: 'Descripción POR DEFINIR.',
+    resumen: 'Historias de la Biblia, juegos y actividades para que los niños conozcan a Jesús.',
     lema: 'Pequeños pasos para conocer a Jesús.',
     foto: null,
     cuando: 'Domingo - Durante el culto',
@@ -87,7 +87,7 @@ export const departamentos = [
   {
     slug: 'misericordia',
     nombre: 'Misericordia',
-    resumen: 'Descripción POR DEFINIR.',
+    resumen: 'Acompañamos y apoyamos a quienes atraviesan momentos difíciles.',
     lema: 'El amor de Jesús se nota en el cuidado.',
     foto: null,
     cuando: 'Domingo - 17:00 hrs',
@@ -103,7 +103,7 @@ export const departamentos = [
   {
     slug: 'alabanza',
     nombre: 'Alabanza',
-    resumen: 'Descripción POR DEFINIR.',
+    resumen: 'Música y canto para ayudar a toda la iglesia a adorar a Dios.',
     lema: 'Una iglesia que canta para honrar a Jesús.',
     foto: alabanzabanner,
     posicionFoto: 'center 58%',
@@ -121,7 +121,7 @@ export const departamentos = [
   {
     slug: 'servicio',
     nombre: 'Servicio',
-    resumen: 'Cafetería, servidores y más. Descripción POR DEFINIR.',
+    resumen: 'Cafetería, preparación de espacios y apoyo práctico en cada encuentro.',
     lema: 'Servir con alegría, también cuando nadie ve.',
     foto: null,
     cuando: 'Domingo - 17:00 hrs',
@@ -129,14 +129,14 @@ export const departamentos = [
     paraQuien: '15 años en adelante',
     descripcion: [
       'El Departamento de Servicio se ocupa de las tareas prácticas de las reuniones y actividades de Monte Sinaí. Su equipo prepara los espacios, organiza lo necesario y apoya a otras áreas.',
-      'Con ese trabajo, Toman protagonismo en cafetería, las cenas u otras actividades de alimentación del ministerio, cuida a las personas y ayuda a que cada encuentro se desarrolle con orden.'],
+      'Con ese trabajo, el equipo se encarga de la cafetería, las cenas y otras actividades de alimentación del ministerio, cuida a las personas y ayuda a que cada encuentro se desarrolle con orden.'],
     lider: { nombre: 'Pastor Jonathan Barrera', foto: null, whatsapp: '' },
     galeria: [],
   },
   {
     slug: 'produccion',
     nombre: 'Producción',
-    resumen: 'Descripción POR DEFINIR.',
+    resumen: 'Sonido, imagen y transmisiones para que el mensaje llegue a todos.',
     lema: 'Cada detalle ayuda a que el mensaje llegue.',
     foto: null,
     cuando: 'Todos los cultos',
@@ -151,7 +151,7 @@ export const departamentos = [
     {
     slug: 'danza',
     nombre: 'Danza',
-    resumen: 'Descripción POR DEFINIR.',
+    resumen: 'Adoración a través de la expresión corporal, junto al equipo de alabanza.',
     lema: 'Adoración en movimiento.',
     foto: danzabanner,
     posicionFoto: 'center 90%',
@@ -168,8 +168,8 @@ export const departamentos = [
     {
     slug: 'protocolo',
     nombre: 'Protocolo',
-    resumen: 'Descripción POR DEFINIR.',
-    lema: 'Con lo que preparan buscan expresar gratitud a Dios y aportar al momento de alabanza y adoración.',
+    resumen: 'Recibimos y orientamos a cada persona que llega a Monte Sinaí Internacional.',
+    lema: 'Cada persona es recibida como en familia.',
     foto: null,
     cuando: 'Todos los cultos',
     donde: 'Auditorio Principal',

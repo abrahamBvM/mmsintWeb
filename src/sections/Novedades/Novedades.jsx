@@ -5,8 +5,7 @@ export default function Novedades() {
       <div className="contenedor">
         <h2 className="seccion__titulo">Novedades</h2>
         <p className="seccion__subtitulo">
-          Texto de invitación POR DEFINIR. Aquí va una invitación a participar de las
-          actividades y eventos de la iglesia.
+          Siempre está pasando algo en nuestra iglesia. Revisa los próximos cultos y actividades, invita a alguien y vive con nosotros cada encuentro.
         </p>
 
         {/* TODO: crear el componente src/components/Carrusel/ (flechas dentro del carrusel)
