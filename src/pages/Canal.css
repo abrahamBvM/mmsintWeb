@@ -134,6 +134,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center 45%;
   border-radius: 0;
 }
 
