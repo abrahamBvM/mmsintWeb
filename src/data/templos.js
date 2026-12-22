@@ -42,7 +42,7 @@ export const templos = {
   sedes: [
     {
       nombre: 'Ministerio Evangelístico Ríos de Agua Viva',
-      direccion: 'Bernardo O\'\Higgins 497, Río Claro',
+      direccion: 'Bernardo O\'Higgins 497, Río Claro',
       horarios: 'Miércoles - Viernes / 19:00 hrs (Verano) 18:00 hrs (Invierno)',
       mapa: 'https://maps.app.goo.gl/eP7PD9nWNHqFhqr46',
       foto: FotoIglesia1,
