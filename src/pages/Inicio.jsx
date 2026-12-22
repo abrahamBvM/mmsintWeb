@@ -6,7 +6,7 @@ import Testimonios from '../sections/Testimonios/Testimonios.jsx'
 import TambienSomos from '../sections/TambienSomos/TambienSomos.jsx'
 import SerParte from '../sections/SerParte/SerParte.jsx'
 import Contacto from '../sections/Contacto/Contacto.jsx'
-import Donaciones from '../sections/Donaciones/Donaciones.jsx'
+//import Donaciones from '../sections/Donaciones/Donaciones.jsx'
 
 export default function Inicio() {
   return (
@@ -17,7 +17,7 @@ export default function Inicio() {
       <TambienSomos />
       <SerParte />
       <Contacto />
-      <Donaciones />
+      {/*<Donaciones />*/}
     </>
   )
 }

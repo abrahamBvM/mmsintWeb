@@ -121,8 +121,42 @@ export default function Templos() {
               </div>
             </>
           )}
+          
+          {/* 4. Pastores evangelistas */}
+          {templos.evangelistas?.personas.length > 0 && (
+            <>
+              <div className="templos__encabezado">
+                <h2 className="seccion__titulo templos__subtitulo">{templos.evangelistas.titulo}</h2>
+                {templos.evangelistas.bajada && (
+                  <p className="templos__bajada">{templos.evangelistas.bajada}</p>
+                )}
+              </div>
+              <div className="evangelistas">
+                {templos.evangelistas.personas.map((p) => (
+                  <article key={p.nombre} className="evangelista">
+                    {p.foto ? (
+                      <img
+                        className="evangelista__foto"
+                        src={p.foto}
+                        alt={p.nombre}
+                        loading="lazy"
+                        style={p.posicionFoto ? { objectPosition: p.posicionFoto } : undefined}
+                      />
+                    ) : (
+                      <span className="evangelista__foto evangelista__foto--vacia">
+                        <FaUser aria-hidden="true" />
+                      </span>
+                    )}
+                    <h3 className="evangelista__nombre">{p.nombre}</h3>
+                    <p className="evangelista__cargo">{p.cargo}</p>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
+      
     </PaginaBase>
   )
 }

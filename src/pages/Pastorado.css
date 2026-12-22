@@ -282,6 +282,5 @@
   height: 100%;
   object-fit: cover;
   object-position: center 10%;
-  transform: scale(1.7);       
-  transform-origin: center 30%;
+
 }

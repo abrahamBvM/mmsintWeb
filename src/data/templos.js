@@ -19,9 +19,11 @@ import FotoPastor1 from '../assets/OtrosPastores/pastorJuanMatamala.jpeg'
 import FotoPastora1 from '../assets/OtrosPastores/pastoraKarinGho.jpeg'
 import FotoPastor2 from '../assets/OtrosPastores/pastorMichaelCaceres.jpeg'
 import FotoPastora2 from '../assets/OtrosPastores/pastoraGisselleVega.jpeg'
-import FotoIglesia1 from '../assets/ministeriokairos.jpg'
+import FotoIglesia1 from '../assets/ministerioRiosdeAguaViva.jpg'
 import FotoIglesia2 from '../assets/ministeriokairos.jpg'
 
+import FotoPastor3 from '../assets/OtrosPastores/pastorRosamel.jpg'
+import FotoPastora3 from '../assets/OtrosPastores/pastoraDoris.jpg'
 
 
 export const templos = {
@@ -44,10 +46,10 @@ export const templos = {
   sedes: [
     {
       nombre: 'Ministerio Evangelístico Ríos de Agua Viva',
-      direccion: 'Bernardo O\'\Higgins 497, Río Claro',
+      direccion: "Bernardo O'Higgins 497, Río Claro",
       horarios: 'Miércoles - Viernes / 19:00 hrs (Verano) 18:00 hrs (Invierno)',
       mapa: 'https://maps.app.goo.gl/eP7PD9nWNHqFhqr46',
-      foto: null,
+      foto: FotoIglesia1,
       pastores: [
         { nombre: 'Juan Matamala', cargo: 'Pastor', foto: FotoPastor1 },
         { nombre: 'Karin Gho', cargo: 'Pastora', foto: FotoPastora1 },
@@ -65,4 +67,13 @@ export const templos = {
       ],
     },
   ],
+
+  evangelistas: {
+    titulo: 'Pastores evangelistas',
+    bajada: 'Llevan el mensaje de Jesús a nuevas ciudades y comunidades.',
+    personas: [
+      { nombre: 'Rosamel Jofre', cargo: 'Pastor evangelista', foto: FotoPastor3 },
+      { nombre: 'Doris González', cargo: 'Pastora evangelista', foto: FotoPastora3 },
+    ],
+  },
 }
