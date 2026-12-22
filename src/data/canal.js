@@ -8,6 +8,9 @@
 // Recuerda achicarlas antes (~1200 px de ancho, en squoosh.app).
 // =========================================================
 import { sitio } from './sitio.js'
+import canalpresencial from '../assets/Canal/canalPresencial.jpg'
+import canaldigital from '../assets/Canal/canalDigital.jpg'
+import fotoCanal1 from '../assets/Canal/canal1.jpg'
 
 export const canal = {
   // Foto de la cabecera. null = usa la foto del culto.
@@ -38,13 +41,13 @@ export const canal = {
     {
       etiqueta: 'Digital',
       titulo: 'En las redes',
-      foto: null,
+      foto: canaldigital,
       items: ['Transmisiones en TikTok', 'Oración en vivo por quienes lo piden', 'Predicaciones y videos con contenido cristiano'],
     },
     {
       etiqueta: 'Presencial',
       titulo: 'En las calles',
-      foto: null,
+      foto: canalpresencial,
       items: ['Ferias, persas, metros y plazas', 'Entrega de folletos y la Palabra', 'Oración y conversación con cada persona'],
     },
   ],
@@ -67,7 +70,7 @@ export const canal = {
   // Próxima salida. Si no hay una programada, deja proxima: null
   proxima: { lugar: '[Lugar]', fecha: '[Fecha]' },
   // Fotos de salidas (la primera se muestra grande). Vacía = recuadros "pendiente".
-  fotosCalle: [],
+  fotosCalle: [fotoCanal1,fotoCanal1,fotoCanal1,fotoCanal1,],
 
   // ---------- Llamados finales ----------
   whatsappOracion: sitio.whatsappOracion,
