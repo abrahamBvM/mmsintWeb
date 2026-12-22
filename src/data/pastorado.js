@@ -23,7 +23,7 @@ export const pastorado = {
         'Somos parte del cuerpo de Cristo. Junto a otras iglesias, queremos extender el Reino de Dios y ayudar a más personas a seguir a Jesús.\
         Si un día nos visitas, nos encantará conocerte.',
       ],
-      firma: '[Firma de los pastores]',
+      firma: 'Con cariño, Pastores Mauricio y Lissette',
     },
   },
 

@@ -51,7 +51,7 @@ export default function Credo() {
       </section>
 
       {/* 2. Más detalle: cada punto se despliega al hacer clic.
-          <details> y <summary> son etiquetas de HTML que ya traen el "abrir/cerrar". */}
+          <details> y <summary> son etiquetas de HTML que ya traen el "abrir/cerrar". 
       {credo.detalle.length > 0 && (
         <section className="seccion credo__detalle-seccion">
           <div className="contenedor credo__detalle">
@@ -73,7 +73,7 @@ export default function Credo() {
             </div>
           </div>
         </section>
-      )}
+      )}*/}
     </PaginaBase>
   )
 }

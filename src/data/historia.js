@@ -8,7 +8,11 @@
 // Si un hito no tiene foto (imagen: null), se muestra un recuadro "pendiente".
 // =========================================================
 import fotoComienzos from '../assets/comienzos.png'
-
+import temploAdquirido from '../assets/temploAdquirido.jpeg'
+import temploConstruccion from '../assets/temploConstruccion.png'
+import cambioPjuridica from '../assets/cambioPjuridica.webp'
+import iglesiasBajoCobertura from '../assets/iglesiasBajoC.webp'
+import culto from '../assets/culto.jpg'
 export const historia = {
   // Foto de la cabecera de esta página. null = usa la foto del culto.
   // Para usar otra: impórtala arriba y pon su nombre aquí, ej: cabecera: fotoCabecera,
@@ -40,34 +44,35 @@ export const historia = {
       anio: '2014',
       titulo: 'Templo propio',
       texto: 'En 2014, Monte Sinaí vivió un momento decisivo para su historia. Ese año se concretó la compra del terreno ubicado en Avenida Lo Martínez 942. Fue un paso de fe que abrió una nueva etapa para el ministerio y marcó su crecimiento hasta hoy.',
-      imagen: fotoComienzos,
-      imagen: null,
+      imagen: temploAdquirido,
+      antigua: true,
     },
     {
       anio: '2015',
       titulo: 'Crecimiento',
       texto: 'En 2015 dimos el siguiente paso: comenzamos a construir el templo que hoy es nuestra casa. Hasta entonces, nos reuníamos en un espacio de apenas cuatro metros por ocho. La construcción abrió una nueva etapa para Monte Sinaí y marcó el comienzo de la ampliación de nuestra casa central.',
-      imagen: fotoComienzos,
-      imagen: null,
+      imagen: temploConstruccion,
+      antigua: true,
     },
     {
       anio: '2019',
       titulo: 'Una nueva etapa',
       texto: 'En 2019 solicitamos a nuestra cobertura, de manera ordenada, salir con su bendición de las Asambleas de Dios. Después de 11 años juntos, dimos el paso hacia la formación de Ministerios Monte Sinaí Chile.',
-      imagen: null,
+      imagen: cambioPjuridica,
       antigua: true,
     },
     {
       anio: '2019',
       titulo: 'Expansión',
       texto: 'Meses más tarde asumimos la cobertura de dos iglesias del sur de Chile: una en Yumbel y otra en Río Claro, a unos 20 kilómetros de distancia entre ellas. También nombramos pastores evangelistas en Concepción. Seguimos trabajando para llevar el evangelio a más personas.',
-      imagen: null,
+      imagen: iglesiasBajoCobertura,
+      antigua: true,
     },
     {
       anio: 'Hoy',
       titulo: 'Monte Sinaí Internacional',
       texto: 'En 2026, junto al directorio, decidimos dar un nuevo paso: pasar de Ministerios Monte Sinaí Chile a Ministerios Monte Sinaí Internacional. Hemos visto cómo lo que creemos que Dios nos prometió se ha ido cumpliendo paso a paso.',
-      imagen: null,
+      imagen: culto,
       actual: true,
     },
   ],
