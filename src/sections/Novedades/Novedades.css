@@ -1,0 +1,119 @@
+/* ================= SECCIÓN NOVEDADES ================= */
+/* Menos aire arriba y abajo que las otras secciones */
+.seccion.novedades-seccion {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+/* Esta sección usa más ancho de pantalla que el resto
+   (en pantallas grandes el banner crece en vez de dejar bordes vacíos) */
+.contenedor.novedades {
+  max-width: min(1440px, 92vw);
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas:
+    '.       pila'
+    'intro   pila'
+    'enlace  pila'
+    'culto   pila'
+    '.       pila';
+  column-gap: clamp(2.5rem, 4vw, 4.5rem);
+}
+
+/* Las piezas del carrusel se ubican directamente en esta grilla:
+   los banners (con sus botones) a la derecha y el próximo culto a la izquierda */
+.novedades .carrusel {
+  display: contents;
+}
+
+.novedades .carrusel__escena {
+  grid-area: pila;
+  align-self: center;
+}
+
+.novedades .carrusel__insignia {
+  grid-area: culto;
+  justify-self: stretch;
+}
+
+/* En la columna el nombre del culto puede usar dos líneas (sin cortarse con "...") */
+.novedades .proximo-culto__linea {
+  white-space: normal;
+}
+
+/* ---------- Columna izquierda ---------- */
+.novedades__intro {
+  grid-area: intro;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.novedades__antetitulo {
+  margin-bottom: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+}
+
+.novedades__intro .seccion__titulo {
+  margin: 0;
+  font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+  text-align: left;
+}
+
+.novedades__intro .seccion__subtitulo {
+  margin: 1rem 0 1.5rem;
+  max-width: none;
+  text-align: justify;
+}
+
+.novedades__enlace {
+  grid-area: enlace;
+  justify-self: start;
+  margin-bottom: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid rgba(52, 102, 209, 0.25);
+  font-weight: 800;
+  color: var(--azul-oscuro);
+  text-decoration: none;
+  transition: border-color 0.2s ease, gap 0.2s ease;
+}
+
+.novedades__enlace:hover {
+  gap: 0.8rem;
+  border-color: var(--azul-oscuro);
+}
+
+.novedades__enlace:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 3px;
+}
+
+/* ================= CELULAR / TABLET ================= */
+@media (max-width: 860px) {
+  .contenedor.novedades {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      'intro'
+      'enlace'
+      'pila'
+      'culto';
+    row-gap: 1rem;
+  }
+
+  .novedades__intro .seccion__subtitulo {
+    margin-bottom: 0;
+  }
+
+  .novedades__enlace {
+    margin-bottom: 1rem;
+  }
+}
