@@ -11,6 +11,9 @@ import { sitio } from './sitio.js'
 import canalpresencial from '../assets/Canal/canalPresencial.jpg'
 import canaldigital from '../assets/Canal/canalDigital.jpg'
 import fotoCanal1 from '../assets/Canal/canal1.jpg'
+import fotoCanal2 from '../assets/Canal/canal2.jpg'
+import fotoCanal3 from '../assets/Canal/canal3.jpg'
+import fotoCanal4 from '../assets/Canal/canal4.jpg'
 
 export const canal = {
   // Foto de la cabecera. null = usa la foto del culto.
@@ -66,13 +69,10 @@ export const canal = {
     // { portada: capturaVideo1, url: 'https://www.tiktok.com/@.../video/...' },
   ],
 
-  // ---------- En las calles ----------
-  // Próxima salida. Si no hay una programada, deja proxima: null
-  proxima: { lugar: '[Lugar]', fecha: '[Fecha]' },
-  // Fotos de salidas (la primera se muestra grande). Vacía = recuadros "pendiente".
-  fotosCalle: [fotoCanal1,fotoCanal1,fotoCanal1,fotoCanal1,],
+  // proxima: { lugar: '[Lugar]', fecha: '[Fecha]' },
+  proxima: null,
+  fotosCalle: [fotoCanal1,fotoCanal3,fotoCanal2,fotoCanal4],
 
-  // ---------- Llamados finales ----------
   whatsappOracion: sitio.whatsappOracion,
   // WhatsApp para sumarse al equipo. Si queda '', el botón lleva al formulario de contacto.
   whatsappSumate: '',

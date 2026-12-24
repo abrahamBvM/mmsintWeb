@@ -1,0 +1,99 @@
+/* ================= NOVEDADES: etiqueta "Próximo culto" ================= */
+.proximo-culto {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0.85rem 0.8rem 1.2rem;
+  border-radius: 16px;
+  background: #14265CF2; /* azul marino del logo */
+  color: var(--blanco);
+  box-shadow: 0 14px 30px rgba(11, 42, 99, 0.35);
+}
+
+.proximo-culto__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.proximo-culto__etiqueta {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e3b968; /* dorado */
+}
+
+.proximo-culto--vivo .proximo-culto__etiqueta {
+  color: #ff6b6b;
+}
+
+.proximo-culto__linea {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.proximo-culto__linea strong {
+  font-size: 0.95rem;
+  opacity: 1;
+}
+
+.proximo-culto__hora {
+  margin-left: auto;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.proximo-culto__hora small {
+  display: none; /* el "hrs" se lee igual sin él y la etiqueta queda más corta */
+}
+
+.proximo-culto__boton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: #0b2a63;
+  transition: transform 0.2s ease;
+}
+
+.proximo-culto__boton:hover {
+  transform: translateX(3px);
+}
+
+.proximo-culto__boton:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 3px;
+}
+
+/* ================= CELULAR ================= */
+@media (max-width: 480px) {
+  .proximo-culto {
+    gap: 0.9rem;
+    padding: 0.85rem 0.9rem 0.85rem 1.1rem;
+    border-radius: 16px;
+  }
+
+  .proximo-culto__hora {
+    font-size: 1.6rem;
+  }
+
+  .proximo-culto__hora small {
+    display: none;
+  }
+
+  .proximo-culto__boton {
+    width: 38px;
+    height: 38px;
+  }
+}
