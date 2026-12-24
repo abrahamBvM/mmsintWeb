@@ -47,7 +47,7 @@ export default function Banner() {
         </div>
       </div>
 
-      <a href="#novedades" className="banner__bajar" aria-label="Bajar a Novedades">
+      <a href="#seccion=novedades" className="banner__bajar" aria-label="Bajar a Novedades">
         <FaChevronDown />
       </a>
     </section>

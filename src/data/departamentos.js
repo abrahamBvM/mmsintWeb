@@ -135,6 +135,7 @@ export const departamentos = [
     lider: { nombre: 'Carla Moreno', foto: fotoLiderNiños, whatsapp: '' },
     galeria: [fotoNiños4,fotoNiños2,fotoNiños3,fotoNiños1,fotoNiños5 ],
   },
+  /*
   {
     slug: 'misericordia',
     nombre: 'Misericordia',
@@ -150,7 +151,7 @@ export const departamentos = [
       'Su manera de servir busca mostrar el amor de Jesús con respeto y cercanía. Su compromiso es tratar a cada persona con dignidad y actuar con responsabilidad al organizar la ayuda.'],
     lider: { nombre: 'Paola Dunstan', foto: fotoLiderMisericordia, whatsapp: '' },
     galeria: [],
-  },
+  },*/
   {
     slug: 'alabanza',
     nombre: 'Alabanza',

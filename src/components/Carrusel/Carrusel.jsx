@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FaArrowLeft, FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa'
 import './Carrusel.css'
 
-const SEGUNDOS_POR_BANNER = 7
+const SEGUNDOS_POR_BANNER = 4
 const dosDigitos = (n) => String(n).padStart(2, '0')
 
 export default function Carrusel({ banners = [], insignia = null }) {

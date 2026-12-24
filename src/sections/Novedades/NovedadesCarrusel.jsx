@@ -21,8 +21,10 @@ const finDelDia = (fecha) => {
 export default function NovedadesCarrusel() {
   const ahora = new Date()
 
-  // Banners vigentes (los que tienen "hasta" vencido se ocultan solos)
-  const banners = novedades.banners.filter((b) => !b.hasta || finDelDia(b.hasta) >= ahora)
+  // Eventos vigentes (los que tienen "hasta" vencido se ocultan solos).
+  // Si hay eventos se muestran solo ellos; si no, los banners de los cultos.
+  const eventos = (novedades.eventos ?? []).filter((e) => !e.hasta || finDelDia(e.hasta) >= ahora)
+  const banners = eventos.length > 0 ? eventos : (novedades.cultos ?? [])
 
   const culto = novedades.mostrarProximoCulto ? proximoCulto(sitio.horarios, ahora) : null
 

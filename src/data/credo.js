@@ -2,12 +2,14 @@
 // TEXTOS DE LA PÁGINA "NUESTRO CREDO"
 // Cambia aquí los textos. No hace falta tocar el diseño.
 // =========================================================
+import bannerBiblia from '../assets/Banners/bannerBiblia.jpg'
+
 
 export const credo = {
   // Foto de la cabecera. null = usa la foto del culto.
   // Para usar otra: impórtala arriba (import fotoCredo from '../assets/credo.jpg')
   // y pon su nombre aquí:  cabecera: fotoCredo,
-  cabecera: null,
+  cabecera: bannerBiblia,
 
   bajada: 'Nuestra fe está edificada sobre la Roca: estas son las verdades que guían nuestro caminar.',
 
