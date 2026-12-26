@@ -20,3 +20,9 @@ createRoot(document.getElementById('root')).render(
     </Router>
   </StrictMode>,
 )
+
+const pantallaCarga = document.getElementById('carga')
+if (pantallaCarga) {
+  requestAnimationFrame(() => pantallaCarga.classList.add('carga--fuera'))
+  setTimeout(() => pantallaCarga.remove(), 600)
+}
