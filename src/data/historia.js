@@ -3,16 +3,16 @@
 // Cambia aquí los textos, años y fotos. No hace falta tocar el diseño.
 //
 // FOTOS: guárdalas en src/assets/historia/ e impórtalas arriba, por ejemplo:
-//   import fotoPrimerTemplo from '../assets/historia/primer-templo.jpg'
+//   import fotoPrimerTemplo from '../assets/historia/primer-templo.webp'
 // y luego en el hito:  imagen: fotoPrimerTemplo,
 // Si un hito no tiene foto (imagen: null), se muestra un recuadro "pendiente".
 // =========================================================
-import fotoComienzos from '../assets/comienzos.png'
-import temploAdquirido from '../assets/temploAdquirido.jpeg'
-import temploConstruccion from '../assets/temploConstruccion.png'
+import fotoComienzos from '../assets/comienzos.webp'
+import temploAdquirido from '../assets/temploAdquirido.webp'
+import temploConstruccion from '../assets/temploConstruccion.webp'
 import cambioPjuridica from '../assets/cambioPjuridica.webp'
 import iglesiasBajoCobertura from '../assets/iglesiasBajoC.webp'
-import culto from '../assets/culto.jpg'
+import culto from '../assets/culto.webp'
 export const historia = {
   // Foto de la cabecera de esta página. null = usa la foto del culto.
   // Para usar otra: impórtala arriba y pon su nombre aquí, ej: cabecera: fotoCabecera,

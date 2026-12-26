@@ -13,7 +13,7 @@
 //   album: enlace al álbum completo. '' = la tarjeta no lleva a ningún lado.
 //
 // PORTADAS: guárdalas en src/assets/actividades/ e impórtalas aquí arriba:
-//   import portadaCampamento from '../assets/actividades/campamento-2026.jpg'
+//   import portadaCampamento from '../assets/actividades/campamento-2026.webp'
 // y luego:  portada: portadaCampamento,
 // Antes de guardarla, achícala a ~1200 px de ancho (ver squoosh.app).
 // =========================================================

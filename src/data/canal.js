@@ -3,17 +3,17 @@
 // Cambia aquí los textos, horarios, fotos y enlaces.
 //
 // FOTOS: guárdalas en src/assets/canal/ e impórtalas aquí arriba, por ejemplo:
-//   import fotoCalle from '../assets/canal/salida-feria.jpg'
+//   import fotoCalle from '../assets/canal/salida-feria.webp'
 // y úsalas:  foto: fotoCalle,
 // Recuerda achicarlas antes (~1200 px de ancho, en squoosh.app).
 // =========================================================
 import { sitio } from './sitio.js'
-import canalpresencial from '../assets/Canal/canalPresencial.jpg'
-import canaldigital from '../assets/Canal/canalDigital.jpg'
-import fotoCanal1 from '../assets/Canal/canal1.jpg'
-import fotoCanal2 from '../assets/Canal/canal2.jpg'
-import fotoCanal3 from '../assets/Canal/canal3.jpg'
-import fotoCanal4 from '../assets/Canal/canal4.jpg'
+import canalpresencial from '../assets/Canal/canalPresencial.webp'
+import canaldigital from '../assets/Canal/canalDigital.webp'
+import fotoCanal1 from '../assets/Canal/canal1.webp'
+import fotoCanal2 from '../assets/Canal/canal2.webp'
+import fotoCanal3 from '../assets/Canal/canal3.webp'
+import fotoCanal4 from '../assets/Canal/canal4.webp'
 
 export const canal = {
   // Foto de la cabecera. null = usa la foto del culto.

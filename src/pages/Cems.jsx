@@ -3,7 +3,7 @@
 import { FaGraduationCap, FaExternalLinkAlt, FaUsers, FaClock, FaPenNib } from 'react-icons/fa'
 import { cems } from '../data/cems.js'
 import Seo from '../components/Seo/Seo.jsx'
-import fotoPorDefecto from '../assets/culto.jpg'
+import fotoPorDefecto from '../assets/culto.webp'
 import logoCems from '../assets/cems-logo.webp'
 import '../components/PaginaBase/PaginaBase.css'
 import './Cems.css'

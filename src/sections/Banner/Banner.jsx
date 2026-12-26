@@ -1,7 +1,7 @@
 import { FaMapMarkerAlt, FaYoutube, FaFacebookF, FaRegClock, FaChevronDown } from 'react-icons/fa'
 import { sitio } from '../../data/sitio.js'
-import fotoCulto from '../../assets/culto.jpg'
-import logoBlanco from '../../assets/logo-blanco.png'
+import fotoCulto from '../../assets/culto.webp'
+import logoBlanco from '../../assets/logo-blanco.webp'
 import './Banner.css'
 
 export default function Banner() {
