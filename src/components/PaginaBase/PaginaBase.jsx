@@ -3,7 +3,7 @@
 //   imagen: foto de la cabecera (si no se pasa, usa la foto del culto)
 //   envolver: true (por defecto) mete el contenido en una sección con márgenes.
 //             false lo deja tal cual, para páginas con varias secciones propias (ej: Historia).
-import fotoPorDefecto from '../../assets/culto.jpg'
+import fotoPorDefecto from '../../assets/culto.webp'
 import Seo from '../Seo/Seo.jsx'
 import './PaginaBase.css'
 

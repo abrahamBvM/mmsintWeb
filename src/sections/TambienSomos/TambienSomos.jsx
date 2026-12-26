@@ -2,9 +2,9 @@
 import Tarjeta from '../../components/Tarjeta/Tarjeta.jsx'
 import { sitio } from '../../data/sitio.js'
 import './TambienSomos.css'
-import fotoFundacion from '../../assets/fundacion.png'
-import fotoCanal from '../../assets/Canal.png'
-import fotoTienda from '../../assets/tienda.jpg'
+import fotoFundacion from '../../assets/fundacion.webp'
+import fotoCanal from '../../assets/Canal.webp'
+import fotoTienda from '../../assets/tienda.webp'
 
 export default function TambienSomos() {
   return (
