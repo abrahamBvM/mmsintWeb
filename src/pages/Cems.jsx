@@ -2,6 +2,7 @@
 // Los textos están en src/data/cems.js
 import { FaGraduationCap, FaExternalLinkAlt, FaUsers, FaClock, FaPenNib } from 'react-icons/fa'
 import { cems } from '../data/cems.js'
+import Seo from '../components/Seo/Seo.jsx'
 import fotoPorDefecto from '../assets/culto.jpg'
 import logoCems from '../assets/cems-logo.webp'
 import '../components/PaginaBase/PaginaBase.css'
@@ -16,7 +17,10 @@ const iconos = {
 export default function Cems() {
   return (
     <>
-      {/* 1. Portada: texto a la izquierda y logo a la derecha (como en Canal) */}
+      <Seo
+        titulo="CEMS · Centro de Estudios"
+        descripcion="Formación bíblica en seis niveles, desde Fundamentos hasta los Evangelios Sinópticos. Aprender la Palabra para vivirla y servir."
+      />
       <section className="pagina__cabecera cems__portada" style={{ '--foto-cabecera': `url(${fotoPorDefecto})` }}>
         <div className="contenedor cems__portada-contenido">
           <div className="cems__portada-texto">

@@ -14,6 +14,7 @@ export default function Templos() {
     <PaginaBase
       etiqueta="Conócenos · ¿Quiénes somos?"
       titulo="Nuestros Templos"
+      descripcion="Dirección, horarios y pastores de cada sede del Ministerio Monte Sinaí. Te esperamos con las puertas abiertas."
       bajada={templos.bajada}
       imagen={templos.cabecera}
       envolver={false}

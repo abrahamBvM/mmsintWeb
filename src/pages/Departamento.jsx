@@ -47,6 +47,7 @@ export default function Departamento() {
     <PaginaBase
       etiqueta="Departamentos"
       titulo={depto.nombre}
+      descripcion={depto.resumen}
       bajada={depto.lema}
       imagen={depto.foto}
       posicion={depto.posicionFoto}

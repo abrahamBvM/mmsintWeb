@@ -72,6 +72,7 @@ export default function Actividades() {
     <PaginaBase
       etiqueta="Eventos realizados"
       titulo="Actividades"
+      descripcion="Momentos que hemos vivido como familia: actividades y eventos de nuestra iglesia."
       bajada={actividades.bajada}
       imagen={actividades.cabecera}
       envolver={false}

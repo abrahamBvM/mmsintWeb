@@ -1,18 +1,17 @@
-// Molde para las páginas internas (Historia, Credo, Templos...):
-// una cabecera con foto + capa azul y título, y debajo el contenido.
-//
 // Props:
 //   titulo, bajada (texto bajo el título), etiqueta (texto pequeño celeste sobre el título)
 //   imagen: foto de la cabecera (si no se pasa, usa la foto del culto)
 //   envolver: true (por defecto) mete el contenido en una sección con márgenes.
 //             false lo deja tal cual, para páginas con varias secciones propias (ej: Historia).
 import fotoPorDefecto from '../../assets/culto.jpg'
+import Seo from '../Seo/Seo.jsx'
 import './PaginaBase.css'
 
-export default function PaginaBase({ titulo, bajada, etiqueta, imagen, posicion, envolver = true, children }) { 
+export default function PaginaBase({ titulo, bajada, descripcion, indexar = true, etiqueta, imagen, posicion, envolver = true, children }) { 
   const foto = imagen || fotoPorDefecto
   return (
     <>
+      <Seo titulo={titulo} descripcion={descripcion || bajada} indexar={indexar} />
       <section
         className="pagina__cabecera"
         style={{ '--foto-cabecera': `url(${foto})`, '--posicion-foto': posicion }} 
