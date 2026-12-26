@@ -20,6 +20,7 @@ export default function TambienSomos() {
             imagen={fotoFundacion}
             href={sitio.externos.fundacion}
             textoBoton="Visitar sitio"
+            proximamente={!sitio.externos.fundacion}
           />
 
           <Tarjeta
@@ -27,8 +28,8 @@ export default function TambienSomos() {
             texto="Evangelización en redes sociales y en las calles, llevando la Palabra a cada hogar."
             imagen={fotoCanal}
             to="/canal"
-            textoBoton="Visitar sitio"
-            />
+            textoBoton="Conocer más"
+          />
 
           <Tarjeta
             titulo="MMSI Store"
@@ -36,6 +37,7 @@ export default function TambienSomos() {
             imagen={fotoTienda}
             href={sitio.externos.tienda}
             textoBoton="Ir a la tienda"
+            proximamente={!sitio.externos.tienda}
           />
         </div>
       </div>

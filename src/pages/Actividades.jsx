@@ -1,9 +1,11 @@
 // PÁGINA ACTIVIDADES (eventos realizados)
 // Los eventos están en src/data/actividades.js
 import { useState } from 'react'
-import { FaExternalLinkAlt } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
+import { FaExternalLinkAlt, FaCalendarAlt, FaFacebookF, FaInstagram } from 'react-icons/fa'
 import PaginaBase from '../components/PaginaBase/PaginaBase.jsx'
 import { actividades } from '../data/actividades.js'
+import { sitio } from '../data/sitio.js'
 import './Actividades.css'
 
 // '2026-11-20' → "20 de noviembre de 2026"
@@ -76,6 +78,10 @@ export default function Actividades() {
     >
       <section className="seccion actividades">
         <div className="contenedor">
+          {eventos.length === 0 ? (
+            <SinActividades />
+          ) : (
+          <>
           {/* Filtros */}
           <div className="filtros">
             <div className="filtros__categorias" role="group" aria-label="Filtrar por categoría">
@@ -119,8 +125,41 @@ export default function Actividades() {
               )}
             </>
           )}
+          </>
+          )}
         </div>
       </section>
     </PaginaBase>
+  )
+}
+
+// Mensaje cuando todavía no hay actividades cargadas
+function SinActividades() {
+  return (
+    <div className="actividades__pronto">
+      <span className="actividades__pronto-icono" aria-hidden="true">
+        <FaCalendarAlt />
+      </span>
+      <h2>Muy pronto compartiremos nuestras actividades</h2>
+      <p>
+        Estamos preparando este espacio con las fotos y los momentos que vivimos como iglesia.
+        Mientras tanto, revisa lo que viene y síguenos en nuestras redes.
+      </p>
+      <div className="actividades__pronto-acciones">
+        <Link to="/?seccion=novedades" className="boton boton--azul">
+          Ver próximos eventos
+        </Link>
+        {sitio.redes?.facebook && (
+          <a className="actividades__red" href={sitio.redes.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <FaFacebookF />
+          </a>
+        )}
+        {sitio.redes?.instagram && (
+          <a className="actividades__red" href={sitio.redes.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <FaInstagram />
+          </a>
+        )}
+      </div>
+    </div>
   )
 }

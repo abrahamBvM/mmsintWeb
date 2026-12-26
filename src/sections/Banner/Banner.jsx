@@ -47,9 +47,14 @@ export default function Banner() {
         </div>
       </div>
 
-      <a href="#seccion=novedades" className="banner__bajar" aria-label="Bajar a Novedades">
+      <button
+        type="button"
+        className="banner__bajar"
+        aria-label="Bajar a Novedades"
+        onClick={() => document.getElementById('novedades')?.scrollIntoView({ behavior: 'smooth' })}
+      >
         <FaChevronDown />
-      </a>
+      </button>
     </section>
   )
 }

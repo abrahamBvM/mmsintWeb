@@ -51,3 +51,31 @@
 .tarjeta__enlace:hover {
   color: var(--azul-oscuro);
 }
+
+/* ---------- Próximamente ---------- */
+.tarjeta__pronto {
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--dorado-claro, #e3b968);
+  color: #0b2a63;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tarjeta--proximamente:hover {
+  transform: none;
+}
+
+.tarjeta--proximamente .tarjeta__imagen {
+  filter: saturate(0.75);
+}
+
+.tarjeta__enlace--inactivo,
+.tarjeta__enlace--inactivo:hover {
+  color: var(--texto-suave);
+  font-weight: 600;
+  cursor: default;
+}
