@@ -5,10 +5,10 @@
    ========================================================= */
 :root {
   /* Colores principales */
-  --azul-oscuro: #3466d1;
+  --azul-oscuro: #1B3E9E;
   --azul-medio: #2b90e0;
-  --azul-claro: #1bdefa;
-  --dorado-claro: #D4AF37     ;
+  --azul-claro: #0ab1fc;
+  --dorado-claro: #dfb736;
   --blanco: #ffffff;
 
   /* Colores de apoyo (textos y fondos suaves) */

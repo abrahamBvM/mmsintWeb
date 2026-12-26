@@ -3,7 +3,7 @@
 // =========================================================
 
 export const sitio = {
-  nombre: 'Ministerio Monte Sinaí Internacional',
+  nombre: 'Ministerios Monte Sinaí Internacional',
   sigla: 'MMSI',
 
   bienvenida: 'Bienvenido a casa. Te esperamos para adorar juntos.',
@@ -31,8 +31,9 @@ export const sitio = {
   vision: 'Sanar las Heridas. Multiplicarse en todas las áreas y extender el Reino de nuestro Dios.',
   mision: 'Preparar una iglesia donde cada persona tenga su lugar, sea adoctrinada y alcance una madurez espiritual para servir en el Reino.',
 
+
   externos: {
-    fundacion: '#',
-    tienda: '#',
+    fundacion: 'https://www.fundacionmontesinaichile.cl/',
+    tienda: '',
   },
 }

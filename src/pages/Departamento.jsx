@@ -40,11 +40,14 @@ export default function Departamento() {
 
   // Galería: si no hay fotos, 5 recuadros "pendiente"
   const fotos = depto.galeria.length > 0 ? depto.galeria : [null, null, null, null, null]
+  // El diseño de la galería cambia según cuántas fotos haya (1, 2, 3, 4, 5 o "muchas")
+  const tipoGaleria = fotos.length >= 6 ? 'muchas' : fotos.length
 
   return (
     <PaginaBase
       etiqueta="Departamentos"
       titulo={depto.nombre}
+      descripcion={depto.resumen}
       bajada={depto.lema}
       imagen={depto.foto}
       posicion={depto.posicionFoto}
@@ -96,7 +99,7 @@ export default function Departamento() {
       <section className="depto__galeria-seccion">
         <div className="contenedor">
           <h2 className="seccion__titulo">Momentos</h2>
-          <div className="depto__galeria">
+          <div className={`depto__galeria depto__galeria--${tipoGaleria}`}>
             {fotos.map((foto, i) =>
               foto ? (
                 <img key={i} src={foto} alt={`${depto.nombre}, foto ${i + 1}`} loading="lazy" />

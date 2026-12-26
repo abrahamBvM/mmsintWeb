@@ -5,6 +5,7 @@
 // con la etiqueta del próximo culto colgando de la esquina.
 // Celular: todo en una columna.
 // =========================================================
+import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa'
 import NovedadesCarrusel from './NovedadesCarrusel.jsx'
 import './Novedades.css'
@@ -21,9 +22,9 @@ export default function Novedades() {
           </p>
         </div>
 
-        <a className="novedades__enlace" href="#/actividades">
+        <Link className="novedades__enlace" to="/actividades">
           Ver todas las actividades <FaArrowRight aria-hidden="true" />
-        </a>
+        </Link>
 
         {/* El carrusel reparte sus piezas (banners, botones y etiqueta del
             culto) en la grilla de esta sección: ver Novedades.css */}

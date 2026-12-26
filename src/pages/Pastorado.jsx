@@ -9,6 +9,7 @@ export default function Pastorado() {
     <PaginaBase
       etiqueta="Conócenos · ¿Quiénes somos?"
       titulo="Pastorado"
+      descripcion="Conoce a los pastores y diáconos que guían y sirven a nuestra congregación."
       bajada={pastorado.bajada}
       imagen={pastorado.cabecera}
       envolver={false}

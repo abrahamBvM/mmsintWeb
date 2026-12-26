@@ -1,0 +1,18 @@
+# Configuración del hosting (cPanel) para www.mmsint.cl
+# Vite copia este archivo a dist/ al compilar.
+
+RewriteEngine On
+
+# 1) Siempre con https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2) Una sola dirección: mmsint.cl → www.mmsint.cl
+RewriteCond %{HTTP_HOST} ^mmsint\.cl$ [NC]
+RewriteRule ^ https://www.mmsint.cl%{REQUEST_URI} [L,R=301]
+
+# 3) Rutas de React (/cems, /historia...): si el archivo no existe,
+#    se entrega index.html y React muestra la página correcta.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]

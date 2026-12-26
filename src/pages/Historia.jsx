@@ -9,6 +9,7 @@ export default function Historia() {
     <PaginaBase
       etiqueta="Conócenos · ¿Quiénes somos?"
       titulo="Nuestra Historia"
+      descripcion="Conoce cómo nació y ha crecido el Ministerio Monte Sinaí Internacional a lo largo de los años."
       bajada={historia.bajada}
       imagen={historia.cabecera}
       envolver={false}

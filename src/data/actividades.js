@@ -24,38 +24,16 @@ export const actividades = {
 
   bajada: 'Momentos que hemos vivido como familia.',
 
-  eventos: [
-    {
-      titulo: '[Nombre del evento]',
-      descripcion: '[Una o dos líneas sobre lo que se vivió.]',
-      fecha: '2026-11-20',
-      categoria: 'Jóvenes',
-      portada: null,
-      album: '',
-    },
-    {
-      titulo: '[Nombre del evento]',
-      descripcion: '[Una o dos líneas sobre lo que se vivió.]',
-      fecha: '2026-10-12',
-      categoria: 'Mujeres',
-      portada: null,
-      album: '',
-    },
-    {
-      titulo: '[Nombre del evento]',
-      descripcion: '[Una o dos líneas sobre lo que se vivió.]',
-      fecha: '2026-09-05',
-      categoria: 'Aniversario',
-      portada: null,
-      album: '',
-    },
-    {
-      titulo: '[Nombre del evento]',
-      descripcion: '[Una o dos líneas sobre lo que se vivió.]',
-      fecha: '2025-12-24',
-      categoria: 'Niños',
-      portada: null,
-      album: '',
-    },
-  ],
+  // Mientras esté vacío, la página muestra un mensaje de "pronto" en vez de tarjetas.
+  // Para agregar un evento, copia este ejemplo dentro de los corchetes (sin las //):
+  //
+  //   {
+  //     titulo: 'Campamento de Jóvenes',
+  //     descripcion: 'Tres días de alabanza, compañerismo y Palabra.',
+  //     fecha: '2026-11-20',
+  //     categoria: 'Jóvenes',
+  //     portada: portadaCampamento,
+  //     album: 'https://photos.app.goo.gl/...',
+  //   },
+  eventos: [],
 }

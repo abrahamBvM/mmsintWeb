@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom'
 import { FaTiktok, FaWhatsapp, FaPlay, FaMapMarkerAlt } from 'react-icons/fa'
 import { canal } from '../data/canal.js'
+import Seo from '../components/Seo/Seo.jsx'
 import TikTokPerfil from '../components/TikTokPerfil/TikTokPerfil.jsx'
 import fotoPorDefecto from '../assets/culto.jpg'
 import logoCanal from '../assets/canal-logo.webp'
@@ -18,7 +19,10 @@ export default function Canal() {
 
   return (
     <>
-      {/* 1. Portada (usa el mismo fondo que las demás páginas internas) */}
+      <Seo
+        titulo="Canal"
+        descripcion="Llevando a Jesús a cada hogar: evangelización en TikTok y en las calles. Súmate a Canal."
+      />
       <section className="pagina__cabecera canal__portada" style={{ '--foto-cabecera': `url(${foto})` }}>
         <div className="contenedor canal__portada-contenido">
           <div className="canal__portada-texto">
@@ -29,9 +33,9 @@ export default function Canal() {
               <a className="boton boton--primario" href={canal.tiktok} target="_blank" rel="noopener noreferrer">
                 <FaTiktok /> Síguenos en TikTok
               </a>
-              <a className="boton boton--secundario" href="mmsintWeb/#/?seccion=contacto">
+              <Link className="boton boton--secundario" to="/?seccion=contacto">
                 Súmate a Canal
-              </a>
+              </Link>
             </div>
           </div>
           <img className="canal__logo" src={logoCanal} alt="Canal MMSI" />
