@@ -2,6 +2,15 @@
 import { Link, NavLink } from 'react-router-dom'
 
 export default function EnlaceMenu({ item, className = '' }) {
+  // Todavía no disponible → texto con etiqueta "Pronto", sin enlace
+  if (item.proximamente) {
+    return (
+      <span className={`${className} enlace--proximamente`} aria-disabled="true">
+        {item.label} <span className="etiqueta-pronto">Pronto</span>
+      </span>
+    )
+  }
+
   // Sitio externo → se abre en pestaña nueva
   if (item.href) {
     return (

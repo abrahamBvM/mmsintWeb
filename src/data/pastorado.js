@@ -1,8 +1,8 @@
-import fotoPastoresPrincipales from '../assets/PastorMauricio-PastoraLissette.jpeg'
-import FotoElias from '../assets/Diaconos/Elias.jpg'
-import FotoAbraham from '../assets/Diaconos/Abraham.jpg'
-import FotoBenjamin from '../assets/Diaconos/Benjamin.jpg'
-import fotoEquipoPastoral from '../assets/pastorJonathan_pastoraCarla.jpg'
+import fotoPastoresPrincipales from '../assets/PastorMauricio-PastoraLissette.webp'
+import FotoElias from '../assets/Diaconos/Elias.webp'
+import FotoAbraham from '../assets/Diaconos/Abraham.webp'
+import FotoBenjamin from '../assets/Diaconos/Benjamin.webp'
+import fotoEquipoPastoral from '../assets/pastorJonathan_pastoraCarla.webp'
 
 export const pastorado = {
   cabecera: null,

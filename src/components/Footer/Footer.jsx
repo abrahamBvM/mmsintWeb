@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { sitio } from '../../data/sitio.js'
 import RedesSociales from '../RedesSociales/RedesSociales.jsx'
 import './Footer.css'
-import logoBlanco from '../../assets/logo-blanco.png'
+import logoBlanco from '../../assets/logo-blanco.webp'
 
 const enlaces = [
   { label: 'Inicio', to: '/' },

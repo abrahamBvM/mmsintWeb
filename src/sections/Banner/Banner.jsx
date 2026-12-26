@@ -1,7 +1,7 @@
 import { FaMapMarkerAlt, FaYoutube, FaFacebookF, FaRegClock, FaChevronDown } from 'react-icons/fa'
 import { sitio } from '../../data/sitio.js'
-import fotoCulto from '../../assets/culto.jpg'
-import logoBlanco from '../../assets/logo-blanco.png'
+import fotoCulto from '../../assets/culto.webp'
+import logoBlanco from '../../assets/logo-blanco.webp'
 import './Banner.css'
 
 export default function Banner() {
@@ -47,9 +47,14 @@ export default function Banner() {
         </div>
       </div>
 
-      <a href="#novedades" className="banner__bajar" aria-label="Bajar a Novedades">
+      <button
+        type="button"
+        className="banner__bajar"
+        aria-label="Bajar a Novedades"
+        onClick={() => document.getElementById('novedades')?.scrollIntoView({ behavior: 'smooth' })}
+      >
         <FaChevronDown />
-      </a>
+      </button>
     </section>
   )
 }

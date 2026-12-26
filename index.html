@@ -3,16 +3,156 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Página web del Ministerio Monte Sinaí Internacional" />
+
+    <!-- SEO: estos son los datos del Inicio. En las demás páginas,
+      src/components/Seo/Seo.jsx los cambia (sin duplicarlos). -->
+    <title>Ministerios Monte Sinaí Internacional · Iglesia en El Bosque</title>
+    <meta name="description" content="Iglesia cristiana en Av. Lo Martínez 942, El Bosque. Cultos miércoles y viernes 20:00 y domingo 18:30. ¡Te esperamos!" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.mmsint.cl/" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Church",
+        "@id": "https://www.mmsint.cl/#iglesia",
+        "name": "Ministerios Monte Sinaí Internacional",
+        "alternateName": ["MMSI", "Monte Sinaí Internacional", "Iglesia Monte Sinaí"],
+        "description": "Iglesia cristiana en El Bosque, Santiago. Cultos miércoles 20:00 (Culto Romántico), viernes 20:00 (Culto de Milagros) y domingo 18:30 (Culto Familiar).",
+        "url": "https://www.mmsint.cl/",
+        "logo": "https://www.mmsint.cl/icon-512.png",
+        "image": "https://www.mmsint.cl/og-imagen.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Lo Martínez 942",
+          "addressLocality": "El Bosque",
+          "addressRegion": "Región Metropolitana",
+          "addressCountry": "CL"
+        },
+        "hasMap": "https://maps.app.goo.gl/TNWHkNggQAJEvFDHA",
+        "sameAs": [
+          "https://www.youtube.com/@montesina%C3%AD.internacional",
+          "https://www.facebook.com/montesinaichile",
+          "https://www.tiktok.com/@montesinai_int",
+          "https://www.instagram.com/montesinai_int/"
+        ]
+      }
+    </script>
+
+    <!-- Vista previa al compartir en WhatsApp, Facebook, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ministerio Monte Sinaí Internacional" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content="Ministerio Monte Sinaí Internacional · Iglesia en El Bosque" />
+    <meta property="og:description" content="Iglesia cristiana en Av. Lo Martínez 942, El Bosque. Cultos miércoles y viernes 20:00 y domingo 18:30. ¡Te esperamos!" />
+    <meta property="og:url" content="https://www.mmsint.cl/" />
+    <meta property="og:image" content="https://www.mmsint.cl/og-imagen.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo del Ministerio Monte Sinaí Internacional sobre una foto del culto" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Íconos: pestaña del navegador, celular y Google -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0b2a63" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>Ministerio Monte Sinaí Internacional</title>
+
+    <style>
+      .carga {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(120% 90% at 50% 38%, #1b4fb0 0%, #0b2a63 55%, #061a40 100%);
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      .carga--fuera { opacity: 0; visibility: hidden; }
+      .carga__centro { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+      .carga__logo { width: min(250px, 62vw); height: auto; overflow: visible; }
+      .carga__sol {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: carga-sol 1.1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
+          carga-brillo 2.6s 1.5s ease-in-out infinite;
+      }
+      .carga__monte {
+        fill: #fff;
+        opacity: 0;
+        transform: translateY(34px);
+        animation: carga-subir 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      }
+      .carga__monte--1 { animation-delay: 0.05s; }
+      .carga__monte--2 { animation-delay: 0.2s; }
+      .carga__monte--3 { animation-delay: 0.35s; }
+      .carga__nombre {
+        margin: 0;
+        padding-left: 0.42em;
+        font: 500 15px/1 Georgia, 'Times New Roman', serif;
+        letter-spacing: 0.42em;
+        color: #fff;
+        opacity: 0;
+        animation: carga-texto 0.8s 0.9s ease forwards;
+      }
+      .carga__linea {
+        position: relative;
+        width: 140px;
+        height: 2px;
+        overflow: hidden;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .carga__linea::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, #e3b968, transparent);
+        animation: carga-barra 1.4s ease-in-out infinite;
+      }
+      @keyframes carga-subir { to { opacity: 1; transform: none; } }
+      @keyframes carga-sol { from { opacity: 0; transform: translateY(70px) scale(0.7); } to { opacity: 1; transform: none; } }
+      @keyframes carga-brillo { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+      @keyframes carga-texto { to { opacity: 0.92; } }
+      @keyframes carga-barra { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+      /* Si la persona desactivó las animaciones, se muestra quieta */
+      @media (prefers-reduced-motion: reduce) {
+        .carga *, .carga *::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+      }
+    </style>
+
   </head>
   <body>
+    <div class="carga" id="carga" role="status" aria-label="Cargando Monte Sinaí Internacional">
+      <div class="carga__centro">
+        <svg class="carga__logo" viewBox="0 0 838 303" aria-hidden="true">
+          <defs>
+            <radialGradient id="carga-luz">
+              <stop offset="0" stop-color="#ffe2a0" stop-opacity=".95" />
+              <stop offset=".35" stop-color="#e3b968" stop-opacity=".55" />
+              <stop offset="1" stop-color="#e3b968" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle class="carga__sol" cx="430" cy="70" r="230" fill="url(#carga-luz)" />
+          <path class="carga__monte carga__monte--1" pathLength="1" d="M269.5 170.5 L272.0 174.5 L283.0 186.0 L300.0 200.0 L328.0 219.0 L349.5 231.0 L351.0 231.0 L365.5 239.0 L400.5 254.0 L434.0 266.0 L471.5 277.0 L492.0 282.0 L495.0 282.0 L496.0 283.0 L504.0 284.0 L509.5 286.0 L522.0 288.0 L523.5 289.0 L537.5 291.0 L539.0 292.0 L555.5 294.0 L557.5 295.0 L570.0 296.0 L578.5 298.0 L594.0 299.0 L596.5 300.0 L611.5 301.5 L635.0 302.0 L640.5 303.0 L681.0 303.0 L686.0 302.0 L712.0 301.0 L713.5 300.0 L718.0 300.0 L735.5 297.0 L747.0 293.5 L712.0 292.5 L657.5 286.5 L656.0 285.5 L623.5 280.5 L622.5 279.5 L596.5 274.5 L595.5 273.5 L583.5 271.5 L582.5 270.5 L580.0 270.5 L550.5 262.5 L549.5 261.5 L516.5 251.5 L463.5 230.5 L461.0 228.5 L457.5 227.5 L428.5 212.5 L397.0 192.5 L386.5 184.0 L376.5 173.5 L437.5 143.0 L429.5 124.5 L426.5 113.5 L425.5 103.0 L424.5 101.5 L423.5 77.5 L426.5 59.0 L427.5 56.0 L428.5 55.5 L467.5 91.5 L584.5 195.0 L625.5 227.0 L662.0 250.0 L683.5 260.0 L667.5 248.0 L636.5 221.5 L569.0 156.0 L569.0 154.5 L598.5 129.0 L626.0 155.0 L665.0 188.0 L701.5 215.5 L737.0 239.0 L770.5 257.0 L795.0 267.0 L808.5 271.0 L819.0 273.0 L823.0 273.0 L825.5 274.0 L837.5 274.0 L828.5 272.5 L805.0 263.5 L793.0 257.5 L767.0 242.5 L729.0 215.5 L687.0 180.0 L645.5 139.5 L615.5 105.5 L598.0 84.0 L597.0 84.0 L580.0 98.5 L579.0 98.5 L577.0 101.0 L547.0 125.5 L544.0 127.0 L417.0 0.0 L415.0 1.0 L393.0 28.0 L322.0 111.0Z"/>
+          <path class="carga__monte carga__monte--2" pathLength="1" d="M350.5 257.0 L337.5 250.5 L319.5 239.5 L286.5 215.5 L259.5 191.5 L242.5 174.5 L210.5 138.5 L191.0 164.0 L170.0 186.5 L155.0 200.5 L137.0 215.5 L107.0 236.5 L88.0 247.5 L70.0 256.5 L48.5 265.5 L30.0 271.5 L22.5 272.5 L17.5 274.5 L0.5 276.5 L0.0 277.5 L38.0 278.0 L41.5 277.0 L47.0 277.0 L48.5 276.0 L61.5 275.0 L100.0 266.0 L134.5 254.0 L165.5 239.0 L188.0 224.0 L205.0 207.5 L214.0 194.0 L232.0 209.0 L247.5 219.0 L267.5 230.0 L295.5 242.0 L300.5 243.0 L313.5 248.0 L330.0 252.0 L334.5 254.0Z"/>
+          <path class="carga__monte carga__monte--3" pathLength="1" d="M413.5 276.0 L380.5 266.5 L342.5 260.5 L306.5 258.0 L265.0 258.0 L228.5 260.5 L222.0 261.5 L220.5 262.5 L203.5 264.5 L202.0 265.5 L191.0 266.5 L185.5 268.5 L153.5 275.5 L149.0 277.5 L133.5 281.5 L129.5 283.5 L123.5 284.5 L121.5 286.0 L153.0 283.0 L155.0 282.0 L162.0 282.0 L188.5 278.0 L196.0 278.0 L206.0 276.0 L236.0 274.0 L238.5 273.0 L284.5 271.0 L288.5 270.0 L357.5 270.0 L360.0 271.0 L383.5 272.0Z"/>
+        </svg>
+        <p class="carga__nombre">MONTE SINAÍ</p>
+        <div class="carga__linea"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

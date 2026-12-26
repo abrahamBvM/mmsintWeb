@@ -8,7 +8,7 @@ import { menu } from '../../data/menu.js'
 import { sitio } from '../../data/sitio.js'
 import EnlaceMenu from './EnlaceMenu.jsx'
 import RedesSociales from '../RedesSociales/RedesSociales.jsx'
-import logoHorizontal from '../../assets/logo-horizontal.png'
+import logoHorizontal from '../../assets/logo-horizontal.webp'
 import './Header.css'
 
 // Dibuja una lista del submenú. Si un elemento tiene "children"

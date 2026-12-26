@@ -8,6 +8,7 @@ export default function Departamentos() {
     <PaginaBase
       etiqueta="Conócenos · ¿Qué hacemos?"
       titulo="Departamentos"
+      descripcion="Jóvenes, Mujeres, Niños, Danza, Protocolo y más: conoce los ministerios de nuestra iglesia."
       bajada="Conoce los ministerios de nuestra iglesia."
     >
       <div

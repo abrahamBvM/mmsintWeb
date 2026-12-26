@@ -1,0 +1,106 @@
+/* ================= VIDEO / MAPA "CÓMO LLEGAR" ================= */
+.como-llegar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Recuadro del video (16:9 horizontal o 9:16 vertical) */
+.como-llegar__video {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radio);
+  background: #000;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+
+.como-llegar__video--vertical {
+  aspect-ratio: 9 / 16;
+  max-width: 280px;
+  margin-inline: auto;
+}
+
+.como-llegar__video img,
+.como-llegar__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.como-llegar__video:hover img {
+  transform: scale(1.04);
+}
+
+.como-llegar__etiqueta {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--blanco);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Botón de play dorado (el de YouTube es rojo, este es de la iglesia) */
+.como-llegar__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: auto;
+  padding-left: 5px;
+  border-radius: 50%;
+  background: var(--dorado-claro);
+  color: #0b2a63;
+  font-size: 1.6rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  transition: transform var(--transicion);
+}
+
+.como-llegar__video:hover .como-llegar__play {
+  transform: scale(1.1);
+}
+
+/* Mapa (mientras no haya video) */
+.como-llegar__mapa {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radio);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: var(--sombra);
+}
+
+/* Botón "Abrir en Google Maps" */
+.como-llegar__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  color: var(--blanco);
+  font-weight: 700;
+  transition: background var(--transicion);
+}
+
+.como-llegar__boton:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
