@@ -14,6 +14,8 @@ export const sitio = {
   whatsappOracion: '56957767969',
 
   mapa: 'https://maps.app.goo.gl/TNWHkNggQAJEvFDHA',
+  videoComoLlegar: '',
+  videoComoLlegarVertical: false, // true si el video se grabó con el celular parado
 
   redes: {
     youtube: 'https://www.youtube.com/@montesina%C3%AD.internacional',
