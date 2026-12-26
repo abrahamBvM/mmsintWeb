@@ -14,7 +14,7 @@ export const sitio = {
   whatsappOracion: '56957767969',
 
   mapa: 'https://maps.app.goo.gl/TNWHkNggQAJEvFDHA',
-  videoComoLlegar: '',
+  videoComoLlegar: 'https://youtu.be/cM1jYmKrWmI',
   videoComoLlegarVertical: false, // true si el video se grabó con el celular parado
 
   redes: {
