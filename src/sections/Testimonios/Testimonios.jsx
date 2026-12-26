@@ -1,85 +1,132 @@
 // SEPARADOR DE TESTIMONIOS
-import { useEffect, useState } from 'react'
+// Carrusel: la tarjeta del centro es la activa y a los lados asoman la anterior y la siguiente.
+// Todas las tarjetas están siempre en la página y solo se mueven (transform) y se
+// aclaran u oscurecen (opacity): así la animación es suave en cualquier equipo.
+import { useEffect, useRef, useState } from 'react'
 import Separador from '../../components/Separador/Separador.jsx'
+import {
+  limitarTextoTestimonio,
+  testimonios,
+} from '../../data/testimonios.js'
 import './Testimonios.css'
 
-const testimonios = [
-  {
-    id: 'muestra-1',
-    nombre: 'Persona de ejemplo',
-    fecha: 'Contenido de demostración',
-    texto: 'Este espacio mostrará una historia real compartida por alguien de nuestra comunidad.',
-  },
-  {
-    id: 'muestra-2',
-    nombre: 'Persona de ejemplo',
-    fecha: 'Contenido de demostración',
-    texto: 'Cada testimonio aprobado podrá inspirar a otras personas y acercarlas a nuestra comunidad.',
-  },
-  {
-    id: 'muestra-3',
-    nombre: 'Persona de ejemplo',
-    fecha: 'Contenido de demostración',
-    texto: 'Aquí se leerá una experiencia personal, publicada con autorización de quien la comparte.',
-  },
-]
+const SEGUNDOS_POR_TESTIMONIO = 6.5
+
+// Distancia de la tarjeta "indice" a la activa: 0 = centro, -1 = izquierda, 1 = derecha...
+// Se usa el camino más corto, así el carrusel da la vuelta sin recorrer todo.
+function distanciaDesde(activo, indice, cantidad) {
+  const distancia = (indice - activo + cantidad) % cantidad
+  return distancia > cantidad / 2 ? distancia - cantidad : distancia
+}
 
 export default function Testimonios() {
-  const [indiceActivo, setIndiceActivo] = useState(0)
+  // "previo" sirve para saber si una tarjeta saltó de un lado al otro (y no animarla cruzando)
+  const [{ activo, previo }, setPosiciones] = useState({ activo: 0, previo: 0 })
   const [pausado, setPausado] = useState(false)
+  const inicioDeslizamientoX = useRef(null)
+  const cantidadTestimonios = testimonios.length
+
+  const indicesPuntos = cantidadTestimonios > 2
+    ? [
+      (activo - 1 + cantidadTestimonios) % cantidadTestimonios,
+      activo,
+      (activo + 1) % cantidadTestimonios,
+    ]
+    : testimonios.map((_, indice) => indice)
+
+  function irA(indice) {
+    setPosiciones((actual) => ({
+      previo: actual.activo,
+      activo: (indice + cantidadTestimonios) % cantidadTestimonios,
+    }))
+  }
+
+  function avanzar(pasos) {
+    setPosiciones((actual) => ({
+      previo: actual.activo,
+      activo: (actual.activo + pasos + cantidadTestimonios) % cantidadTestimonios,
+    }))
+  }
 
   useEffect(() => {
-    if (pausado || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (
+      pausado
+      || cantidadTestimonios < 2
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return
 
     const intervalo = window.setInterval(() => {
-      setIndiceActivo((indiceActual) => (indiceActual + 1) % testimonios.length)
-    }, 6500)
+      setPosiciones((actual) => ({
+        previo: actual.activo,
+        activo: (actual.activo + 1) % cantidadTestimonios,
+      }))
+    }, SEGUNDOS_POR_TESTIMONIO * 1000)
 
     return () => window.clearInterval(intervalo)
-  }, [pausado])
+  }, [pausado, cantidadTestimonios])
 
-  function mostrarAnterior() {
-    setIndiceActivo((indiceActual) => (
-      indiceActual - 1 + testimonios.length
-    ) % testimonios.length)
+  function iniciarDeslizamiento(evento) {
+    inicioDeslizamientoX.current = evento.changedTouches[0]?.clientX ?? null
+    setPausado(true)
   }
 
-  function mostrarSiguiente() {
-    setIndiceActivo((indiceActual) => (indiceActual + 1) % testimonios.length)
+  function finalizarDeslizamiento(evento) {
+    const inicioX = inicioDeslizamientoX.current
+    const finX = evento.changedTouches[0]?.clientX
+    inicioDeslizamientoX.current = null
+
+    if (inicioX !== null && finX !== undefined && cantidadTestimonios > 1) {
+      const desplazamientoX = finX - inicioX
+      if (Math.abs(desplazamientoX) >= 40) avanzar(desplazamientoX < 0 ? 1 : -1)
+    }
+
+    setPausado(false)
   }
 
-  function posicionDe(indice) {
-    const distancia = (indice - indiceActivo + testimonios.length) % testimonios.length
-    if (distancia === 0) return 'activo'
-    if (distancia === 1) return 'siguiente'
-    return 'anterior'
+  function cancelarDeslizamiento() {
+    inicioDeslizamientoX.current = null
+    setPausado(false)
   }
+
+  if (cantidadTestimonios === 0) return null
 
   return (
     <Separador titulo="Testimonios" id="testimonios">
       <div
         className="testimonios__carrusel"
-        onMouseEnter={() => setPausado(true)}
-        onMouseLeave={() => setPausado(false)}
-        onFocusCapture={() => setPausado(true)}
+        onFocusCapture={(evento) => {
+          if (evento.target.matches(':focus-visible')) setPausado(true)
+        }}
         onBlurCapture={(evento) => {
           if (!evento.currentTarget.contains(evento.relatedTarget)) setPausado(false)
         }}
-        aria-label="Carrusel de testimonios de ejemplo"
+        aria-label="Carrusel de testimonios"
       >
-        <div className="testimonios__escenario">
+        <div
+          className="testimonios__escenario"
+          onTouchStart={iniciarDeslizamiento}
+          onTouchEnd={finalizarDeslizamiento}
+          onTouchCancel={cancelarDeslizamiento}
+        >
           {testimonios.map((testimonio, indice) => {
-            const posicion = posicionDe(indice)
+            const distancia = distanciaDesde(activo, indice, cantidadTestimonios)
+            const distanciaAntes = distanciaDesde(previo, indice, cantidadTestimonios)
+            const lugar = distancia === 0 ? 'activo' : Math.abs(distancia) === 1 ? 'lado' : 'oculto'
+            // Si pasó de un lado al otro, aparece en su nuevo lugar en vez de cruzar por detrás
+            const salto = Math.abs(distancia - distanciaAntes) > 1
+
             return (
               <article
-                className={`testimonios__tarjeta testimonios__tarjeta--${posicion}`}
+                className={`testimonios__tarjeta testimonios__tarjeta--${lugar}${salto ? ' testimonios__tarjeta--salto' : ''}`}
+                style={{ '--distancia': distancia }}
                 key={testimonio.id}
-                aria-hidden={posicion !== 'activo'}
-                aria-current={posicion === 'activo' ? 'true' : undefined}
+                aria-hidden={lugar !== 'activo'}
+                aria-current={lugar === 'activo' ? 'true' : undefined}
               >
-                <span className="testimonios__etiqueta">Ejemplo</span>
                 <span className="testimonios__comillas" aria-hidden="true">“</span>
-                <blockquote className="testimonios__cita">{testimonio.texto}</blockquote>
+                <blockquote className="testimonios__cita">
+                  {limitarTextoTestimonio(testimonio.texto)}
+                </blockquote>
                 <footer className="testimonios__autor">
                   <strong>{testimonio.nombre}</strong>
                   <span>{testimonio.fecha}</span>
@@ -89,36 +136,22 @@ export default function Testimonios() {
           })}
         </div>
 
-        <div className="testimonios__controles">
-          <button
-            className="testimonios__flecha"
-            type="button"
-            onClick={mostrarAnterior}
-            aria-label="Ver testimonio anterior"
-          >
-            <span aria-hidden="true">‹</span>
-          </button>
-          <div className="testimonios__puntos" aria-label="Elegir testimonio">
-            {testimonios.map((testimonio, indice) => (
-              <button
-                className={`testimonios__punto${indice === indiceActivo ? ' testimonios__punto--activo' : ''}`}
-                type="button"
-                key={testimonio.id}
-                onClick={() => setIndiceActivo(indice)}
-                aria-label={`Ver testimonio ${indice + 1}`}
-                aria-current={indice === indiceActivo ? 'true' : undefined}
-              />
-            ))}
+        {cantidadTestimonios > 1 && (
+          <div className="testimonios__controles">
+            <div className="testimonios__puntos" aria-label="Elegir testimonio">
+              {indicesPuntos.map((indice) => (
+                <button
+                  className={`testimonios__punto${indice === activo ? ' testimonios__punto--activo' : ''}`}
+                  type="button"
+                  key={testimonios[indice].id}
+                  onClick={() => irA(indice)}
+                  aria-label={`Ver testimonio ${indice + 1}: ${testimonios[indice].nombre}`}
+                  aria-current={indice === activo ? 'true' : undefined}
+                />
+              ))}
+            </div>
           </div>
-          <button
-            className="testimonios__flecha"
-            type="button"
-            onClick={mostrarSiguiente}
-            aria-label="Ver testimonio siguiente"
-          >
-            <span aria-hidden="true">›</span>
-          </button>
-        </div>
+        )}
       </div>
 
       <div className="testimonios__accion">

@@ -3,14 +3,17 @@
 // Cambia aquí los textos, horarios, fotos y enlaces.
 //
 // FOTOS: guárdalas en src/assets/canal/ e impórtalas aquí arriba, por ejemplo:
-//   import fotoCalle from '../assets/canal/salida-feria.jpg'
+//   import fotoCalle from '../assets/canal/salida-feria.webp'
 // y úsalas:  foto: fotoCalle,
 // Recuerda achicarlas antes (~1200 px de ancho, en squoosh.app).
 // =========================================================
 import { sitio } from './sitio.js'
-import canalpresencial from '../assets/Canal/canalPresencial.jpg'
-import canaldigital from '../assets/Canal/canalDigital.jpg'
-import fotoCanal1 from '../assets/Canal/canal1.jpg'
+import canalpresencial from '../assets/Canal/canalPresencial.webp'
+import canaldigital from '../assets/Canal/canalDigital.webp'
+import fotoCanal1 from '../assets/Canal/canal1.webp'
+import fotoCanal2 from '../assets/Canal/canal2.webp'
+import fotoCanal3 from '../assets/Canal/canal3.webp'
+import fotoCanal4 from '../assets/Canal/canal4.webp'
 
 export const canal = {
   // Foto de la cabecera. null = usa la foto del culto.
@@ -66,13 +69,10 @@ export const canal = {
     // { portada: capturaVideo1, url: 'https://www.tiktok.com/@.../video/...' },
   ],
 
-  // ---------- En las calles ----------
-  // Próxima salida. Si no hay una programada, deja proxima: null
-  proxima: { lugar: '[Lugar]', fecha: '[Fecha]' },
-  // Fotos de salidas (la primera se muestra grande). Vacía = recuadros "pendiente".
-  fotosCalle: [fotoCanal1,fotoCanal1,fotoCanal1,fotoCanal1,],
+  // proxima: { lugar: '[Lugar]', fecha: '[Fecha]' },
+  proxima: null,
+  fotosCalle: [fotoCanal1,fotoCanal3,fotoCanal2,fotoCanal4],
 
-  // ---------- Llamados finales ----------
   whatsappOracion: sitio.whatsappOracion,
   // WhatsApp para sumarse al equipo. Si queda '', el botón lleva al formulario de contacto.
   whatsappSumate: '',

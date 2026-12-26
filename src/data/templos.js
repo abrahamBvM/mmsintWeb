@@ -4,26 +4,26 @@
 // (dirección, mapa, WhatsApp y horarios), así no se repiten.
 //
 // FOTOS DE TEMPLOS: guárdalas en src/assets/templos/ e impórtalas arriba:
-//   import fotoAuditorio from '../assets/templos/auditorio.jpg'
+//   import fotoAuditorio from '../assets/templos/auditorio.webp'
 // y luego:  foto: fotoAuditorio,
 //
 // FOTOS DE PASTORES: guárdalas en src/assets/pastores/ (~400px, minúsculas,
 // sin tildes ni ñ) e impórtalas arriba:
-//   import fotoPastorRios from '../assets/pastores/rios-pastor.jpg'
+//   import fotoPastorRios from '../assets/pastores/rios-pastor.webp'
 // y luego dentro de pastores:  foto: fotoPastorRios,
 // Si la cara queda cortada, agrega:  posicionFoto: 'center 20%',
 // =========================================================
 import { sitio } from './sitio.js'
-import FotoAuditorioPrincipal from '../assets/auditorio_principal.jpg'
-import FotoPastor1 from '../assets/OtrosPastores/pastorJuanMatamala.jpeg'
-import FotoPastora1 from '../assets/OtrosPastores/pastoraKarinGho.jpeg'
-import FotoPastor2 from '../assets/OtrosPastores/pastorMichaelCaceres.jpeg'
-import FotoPastora2 from '../assets/OtrosPastores/pastoraGisselleVega.jpeg'
-import FotoIglesia1 from '../assets/ministerioRiosdeAguaViva.jpg'
-import FotoIglesia2 from '../assets/ministeriokairos.jpg'
+import FotoAuditorioPrincipal from '../assets/auditorio_principal.webp'
+import FotoPastor1 from '../assets/OtrosPastores/pastorJuanMatamala.webp'
+import FotoPastora1 from '../assets/OtrosPastores/pastoraKarinGho.webp'
+import FotoPastor2 from '../assets/OtrosPastores/pastorMichaelCaceres.webp'
+import FotoPastora2 from '../assets/OtrosPastores/pastoraGisselleVega.webp'
+import FotoIglesia1 from '../assets/ministerioRiosdeAguaViva.webp'
+import FotoIglesia2 from '../assets/ministeriokairos.webp'
 
-import FotoPastor3 from '../assets/OtrosPastores/pastorRosamel.jpg'
-import FotoPastora3 from '../assets/OtrosPastores/pastoraDoris.jpg'
+import FotoPastor3 from '../assets/OtrosPastores/pastorRosamel.webp'
+import FotoPastora3 from '../assets/OtrosPastores/pastoraDoris.webp'
 
 
 export const templos = {

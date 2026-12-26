@@ -14,69 +14,69 @@
 // galeria: fotos de "Momentos". Si está vacía, se muestran recuadros "pendiente".
 //
 // FOTOS: guárdalas en src/assets/departamentos/ e impórtalas aquí arriba, por ejemplo:
-//   import fotoJovenes from '../assets/departamentos/jovenes.jpg'
-//   import jovenes1 from '../assets/departamentos/jovenes-1.jpg'
+//   import fotoJovenes from '../assets/departamentos/jovenes.webp'
+//   import jovenes1 from '../assets/departamentos/jovenes-1.webp'
 // y úsalas:  foto: fotoJovenes,   galeria: [jovenes1, jovenes2, ...],
 // =========================================================
-import danzabanner from '../assets/Departamentos/Danza/danza4.jpg'
-import alabanzabanner from '../assets/Banners/alabanza.jpg'
-import fotoLiderMujeres1 from '../assets/Lideres/BarbaraRojas.jpg'
-import fotoLiderMujeres2 from '../assets/Lideres/DelfinaMoya.jpg'
-import fotoLiderNiños from '../assets/Lideres/CarlaMoreno.jpg'
-import fotoLiderMisericordia from '../assets/Lideres/PaolaDunstan.jpg'
-import fotoLiderProducción from '../assets/Diaconos/Elias.jpg'
-import fotoLiderProtocolo from '../assets/Lideres/PastoraLissetteMoreno.jpg'
-import fotoLiderAlabanza from '../assets/Diaconos/Abraham.jpg'
-import FotoLiderJovenes from '../assets/Diaconos/Benjamin.jpg'
-import FotoLiderDanza from '../assets/Lideres/pastoraCarlaFuentes.jpg'
-import FotoLiderServicio from '../assets/Lideres/pastorJonathanBarrera.jpg'
+import danzabanner from '../assets/Departamentos/Danza/danza4.webp'
+import alabanzabanner from '../assets/Banners/alabanza.webp'
+import fotoLiderMujeres1 from '../assets/Lideres/BarbaraRojas.webp'
+import fotoLiderMujeres2 from '../assets/Lideres/DelfinaMoya.webp'
+import fotoLiderNiños from '../assets/Lideres/CarlaMoreno.webp'
+import fotoLiderMisericordia from '../assets/Lideres/PaolaDunstan.webp'
+import fotoLiderProducción from '../assets/Diaconos/Elias.webp'
+import fotoLiderProtocolo from '../assets/Lideres/PastoraLissetteMoreno.webp'
+import fotoLiderAlabanza from '../assets/Diaconos/Abraham.webp'
+import FotoLiderJovenes from '../assets/Diaconos/Benjamin.webp'
+import FotoLiderDanza from '../assets/Lideres/pastoraCarlaFuentes.webp'
+import FotoLiderServicio from '../assets/Lideres/pastorJonathanBarrera.webp'
 
-import fotoNiños1 from '../assets/Departamentos/Niños/niños1.jpg'
-import fotoNiños2 from '../assets/Departamentos/Niños/niños2.jpg'
-import fotoNiños3 from '../assets/Departamentos/Niños/niños3.jpg'
-import fotoNiños4 from '../assets/Departamentos/Niños/niños4.jpg'
-import fotoNiños5 from '../assets/Departamentos/Niños/niños5.jpg'
+import fotoNiños1 from '../assets/Departamentos/ninos/ninos1.webp'
+import fotoNiños2 from '../assets/Departamentos/ninos/ninos2.webp'
+import fotoNiños3 from '../assets/Departamentos/ninos/ninos3.webp'
+import fotoNiños4 from '../assets/Departamentos/ninos/ninos4.webp'
+import fotoNiños5 from '../assets/Departamentos/ninos/ninos5.webp'
 
-import fotoDanza1 from '../assets/Departamentos/Danza/danza1.jpg'
-import fotoDanza2 from '../assets/Departamentos/Danza/danza2.jpg'
-import fotoDanza3 from '../assets/Departamentos/Danza/danza3.jpg'
-import fotoDanza4 from '../assets/Departamentos/Danza/danza4.jpg'
-import fotoDanza5 from '../assets/Departamentos/Danza/danza5.jpg'
+import fotoDanza1 from '../assets/Departamentos/Danza/danza1.webp'
+import fotoDanza2 from '../assets/Departamentos/Danza/danza2.webp'
+import fotoDanza3 from '../assets/Departamentos/Danza/danza3.webp'
+import fotoDanza4 from '../assets/Departamentos/Danza/danza4.webp'
+import fotoDanza5 from '../assets/Departamentos/Danza/danza5.webp'
 
-import fotoJovenes1 from '../assets/Departamentos/Jovenes/jovenes1.jpg'
-import fotoJovenes2 from '../assets/Departamentos/Jovenes/jovenes2.jpg'
-import fotoJovenes3 from '../assets/Departamentos/Jovenes/jovenes3.jpg'
-import fotoJovenes4 from '../assets/Departamentos/Jovenes/jovenes4.jpg'
-import fotoJovenes5 from '../assets/Departamentos/Jovenes/jovenes5.jpeg'
+import fotoJovenes1 from '../assets/Departamentos/Jovenes/jovenes1.webp'
+import fotoJovenes2 from '../assets/Departamentos/Jovenes/jovenes2.webp'
+import fotoJovenes3 from '../assets/Departamentos/Jovenes/jovenes3.webp'
+import fotoJovenes4 from '../assets/Departamentos/Jovenes/jovenes4.webp'
+import fotoJovenes5 from '../assets/Departamentos/Jovenes/jovenes5.webp'
 
-import fotoMujeres1 from '../assets/Departamentos/Mujeres/mujeres1.jpeg'
-import fotoMujeres2 from '../assets/Departamentos/Mujeres/mujeres2.jpeg'
-import fotoMujeres3 from '../assets/Departamentos/Mujeres/mujeres3.jpeg'
-import fotoMujeres4 from '../assets/Departamentos/Mujeres/mujeres4.jpeg'
-import fotoMujeres5 from '../assets/Departamentos/Mujeres/mujeres5.jpeg'
+import fotoMujeres1 from '../assets/Departamentos/Mujeres/mujeres1.webp'
+import fotoMujeres2 from '../assets/Departamentos/Mujeres/mujeres2.webp'
+import fotoMujeres3 from '../assets/Departamentos/Mujeres/mujeres3.webp'
+import fotoMujeres4 from '../assets/Departamentos/Mujeres/mujeres4.webp'
+import fotoMujeres5 from '../assets/Departamentos/Mujeres/mujeres5.webp'
 
-import fotoServicios1 from '../assets/Departamentos/Servicio/servicio1.jpeg'
-import fotoServicios2 from '../assets/Departamentos/Servicio/servicio2.jpg'
-import fotoServicios3 from '../assets/Departamentos/Servicio/servicio3.jpg'
-import fotoServicios4 from '../assets/Departamentos/Servicio/servicio4.jpeg'
-import fotoServicios5 from '../assets/Departamentos/Servicio/servicio5.jpg'
+import fotoServicios1 from '../assets/Departamentos/Servicio/servicio1.webp'
+import fotoServicios2 from '../assets/Departamentos/Servicio/servicio2.webp'
+import fotoServicios3 from '../assets/Departamentos/Servicio/servicio3.webp'
+import fotoServicios4 from '../assets/Departamentos/Servicio/servicio4.webp'
+import fotoServicios5 from '../assets/Departamentos/Servicio/servicio5.webp'
 
-import fotoprotocolo1 from '../assets/Departamentos/Protocolo/protocolo1.jpeg'
-import fotoprotocolo2 from '../assets/Departamentos/Protocolo/protocolo2.jpg'
-import fotoprotocolo3 from '../assets/Departamentos/Protocolo/protocolo3.jpeg'
+import fotoprotocolo1 from '../assets/Departamentos/Protocolo/protocolo1.webp'
+import fotoprotocolo2 from '../assets/Departamentos/Protocolo/protocolo2.webp'
+import fotoprotocolo3 from '../assets/Departamentos/Protocolo/protocolo3.webp'
 
-import fotoProduccion1 from '../assets/Departamentos/Produccion/produccion1.jpeg'
-import fotoProduccion2 from '../assets/Departamentos/Produccion/produccion2.jpg'
-import fotoProduccion3 from '../assets/Departamentos/Produccion/produccion3.jpg'
-import fotoProduccion4 from '../assets/Departamentos/Produccion/produccion4.jpeg'
-import fotoProduccion5 from '../assets/Departamentos/Produccion/produccion5.jpeg'
+import fotoProduccion1 from '../assets/Departamentos/Produccion/produccion1.webp'
+import fotoProduccion2 from '../assets/Departamentos/Produccion/produccion2.webp'
+import fotoProduccion3 from '../assets/Departamentos/Produccion/produccion3.webp'
+import fotoProduccion4 from '../assets/Departamentos/Produccion/produccion4.webp'
+import fotoProduccion5 from '../assets/Departamentos/Produccion/produccion5.webp'
 
-import fotoAlabanza1 from '../assets/Departamentos/Alabanza/alabanza1.jpg'
-import fotoAlabanza2 from '../assets/Departamentos/Alabanza/alabanza2.jpg'
-import fotoAlabanza3 from '../assets/Departamentos/Alabanza/alabanza3.jpg'
-import fotoAlabanza4 from '../assets/Departamentos/Alabanza/alabanza4.jpg'
-import fotoAlabanza5 from '../assets/Departamentos/Alabanza/alabanza5.jpg'
-import fotoAlabanza6 from '../assets/Departamentos/Alabanza/alabanza6.jpg'
+import fotoAlabanza1 from '../assets/Departamentos/Alabanza/alabanza1.webp'
+import fotoAlabanza2 from '../assets/Departamentos/Alabanza/alabanza2.webp'
+import fotoAlabanza3 from '../assets/Departamentos/Alabanza/alabanza3.webp'
+import fotoAlabanza4 from '../assets/Departamentos/Alabanza/alabanza4.webp'
+import fotoAlabanza5 from '../assets/Departamentos/Alabanza/alabanza5.webp'
+import fotoAlabanza6 from '../assets/Departamentos/Alabanza/alabanza6.webp'
 
 export const departamentos = [
   {
@@ -135,6 +135,7 @@ export const departamentos = [
     lider: { nombre: 'Carla Moreno', foto: fotoLiderNiños, whatsapp: '' },
     galeria: [fotoNiños4,fotoNiños2,fotoNiños3,fotoNiños1,fotoNiños5 ],
   },
+  /*
   {
     slug: 'misericordia',
     nombre: 'Misericordia',
@@ -150,7 +151,7 @@ export const departamentos = [
       'Su manera de servir busca mostrar el amor de Jesús con respeto y cercanía. Su compromiso es tratar a cada persona con dignidad y actuar con responsabilidad al organizar la ayuda.'],
     lider: { nombre: 'Paola Dunstan', foto: fotoLiderMisericordia, whatsapp: '' },
     galeria: [],
-  },
+  },*/
   {
     slug: 'alabanza',
     nombre: 'Alabanza',

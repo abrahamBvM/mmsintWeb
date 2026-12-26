@@ -17,3 +17,6 @@ Thumbs.db
 
 # Generado por scripts/ultimo-en-vivo.mjs (se crea solo)
 public/ultimo-en-vivo.json
+
+# Clave de YouTube del servidor (nunca subir)
+servidor/config.php
