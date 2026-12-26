@@ -3,7 +3,7 @@
 // =========================================================
 
 export const sitio = {
-  nombre: 'Ministerio Monte Sinaí Internacional',
+  nombre: 'Ministerios Monte Sinaí Internacional',
   sigla: 'MMSI',
 
   bienvenida: 'Bienvenido a casa. Te esperamos para adorar juntos.',
