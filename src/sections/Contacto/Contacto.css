@@ -72,3 +72,45 @@
 .contacto__form .boton {
   align-self: flex-start;
 }
+
+/* ---------- Envío del formulario ---------- */
+.contacto__opcional {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.contacto__form .boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Campo trampa anti-robots: fuera de la pantalla (no usar display:none,
+   algunos robots lo detectan) */
+.contacto__trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contacto__aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.contacto__aviso:empty {
+  display: none;
+}
+
+.contacto__aviso--enviado {
+  color: #1e8e3e;
+}
+
+.contacto__aviso--error {
+  color: #c62828;
+}
