@@ -9,7 +9,7 @@ export const sitio = {
   bienvenida: 'Bienvenido a casa. Te esperamos para adorar juntos.',
 
   direccion: 'Av. Lo Martínez 942, El Bosque',
-  email: 'contacto@POR-DEFINIR.cl',
+  email: 'pdunstan@mmsint.cl',
 
   whatsappOracion: '56957767969',
 
