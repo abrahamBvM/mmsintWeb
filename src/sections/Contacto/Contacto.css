@@ -114,3 +114,23 @@
 .contacto__aviso--error {
   color: #c62828;
 }
+
+/* ---------- Validaciones ---------- */
+.contacto__form input[aria-invalid='true'],
+.contacto__form textarea[aria-invalid='true'] {
+  border-color: #c62828;
+  background: #fff7f7;
+}
+
+.contacto__error {
+  color: #c62828;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.contacto__contador {
+  align-self: flex-end;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  font-weight: 400;
+}

@@ -1,12 +1,26 @@
 <?php
+// =========================================================
+// FORMULARIO DE CONTACTO · mmsint.cl
+// Recibe los datos del formulario de la página y los envía por correo.
+// Este archivo va en la carpeta public/ del proyecto: al hacer
+// "npm run build" queda en dist/ y en el hosting como mmsint.cl/contacto.php
+//
+// ⚠️ Solo funciona en el hosting (necesita PHP). En "npm run dev" no envía.
+// =========================================================
+
+// ---------- CONFIGURACIÓN (lo único que normalmente hay que cambiar) ----------
+
 // A qué correo llegan los mensajes del formulario
-const CORREO_DESTINO = 'pdunstan@mmsint.cl';
+const CORREO_DESTINO = 'mbarrera@mmsint.cl';
 
 // Desde qué correo salen (debe ser un correo de @mmsint.cl para no caer en spam)
-const CORREO_REMITENTE = 'pdunstan@mmsint.cl';
+const CORREO_REMITENTE = 'mbarrera@mmsint.cl';
 const NOMBRE_REMITENTE = 'Página web Monte Sinaí';
 
+// Máximo de mensajes por persona (misma IP) cada hora, contra el spam
 const MAXIMO_POR_HORA = 5;
+
+// -----------------------------------------------------------------------------
 
 date_default_timezone_set('America/Santiago');
 header('Content-Type: application/json; charset=utf-8');
@@ -18,6 +32,7 @@ function responder(bool $ok, string $mensaje, int $codigo = 200): void
     exit;
 }
 
+// Solo se aceptan envíos del formulario (POST)
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     responder(false, 'Método no permitido.', 405);
 }
@@ -28,6 +43,7 @@ if (!empty($_POST['sitio_web'])) {
     responder(true, 'Mensaje enviado.');
 }
 
+// Leer y limpiar los datos
 $limpiar = fn($texto) => trim(strip_tags((string)($texto ?? '')));
 $nombre   = $limpiar($_POST['nombre'] ?? '');
 $telefono = $limpiar($_POST['telefono'] ?? '');
@@ -37,23 +53,38 @@ $mensaje  = $limpiar($_POST['mensaje'] ?? '');
 // Quitar saltos de línea de lo que va en los encabezados del correo
 // (evita que alguien use el formulario para mandar spam a otros)
 $sinSaltos = fn($texto) => str_replace(["\r", "\n", "%0a", "%0d"], ' ', $texto);
-$nombre = $sinSaltos($nombre);
+$nombre = preg_replace('/\s+/u', ' ', $sinSaltos($nombre)); // sin espacios dobles
 $telefono = $sinSaltos($telefono);
 $email = $sinSaltos($email);
 
-// Validaciones
+// Validaciones (las mismas reglas que el formulario de la página)
 $largo = fn($texto) => mb_strlen($texto, 'UTF-8');
+
+// Nombre: solo letras (con tildes y ñ), espacios, apóstrofo, punto y guion
 if ($largo($nombre) < 2 || $largo($nombre) > 100) {
     responder(false, 'Escribe tu nombre (entre 2 y 100 caracteres).', 422);
 }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $largo($email) > 150) {
+if (!preg_match("/^\\p{L}[\\p{L}\\s'.-]*$/u", $nombre)) {
+    responder(false, 'El nombre solo puede tener letras.', 422);
+}
+
+// Email: formato válido y con dominio (ej: nombre@gmail.com)
+$dominio = substr(strrchr($email, '@') ?: '', 1);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !str_contains($dominio, '.') || $largo($email) > 150) {
     responder(false, 'Revisa tu correo electrónico, parece que no es válido.', 422);
 }
-if ($largo($telefono) > 30) {
-    responder(false, 'El teléfono es demasiado largo.', 422);
+
+// Teléfono (opcional): solo números, espacios, +, ( ) y guion; entre 8 y 15 dígitos
+if ($telefono !== '') {
+    $digitos = strlen(preg_replace('/\\D/', '', $telefono));
+    if (!preg_match('/^[\\d\\s+()-]+$/', $telefono) || $digitos < 8 || $digitos > 15) {
+        responder(false, 'Revisa el teléfono (ej: +56 9 1234 5678).', 422);
+    }
 }
-if ($largo($mensaje) < 5 || $largo($mensaje) > 5000) {
-    responder(false, 'Escribe tu mensaje (entre 5 y 5000 caracteres).', 422);
+
+// Mensaje: entre 10 y 2000 caracteres
+if ($largo($mensaje) < 10 || $largo($mensaje) > 2000) {
+    responder(false, 'Escribe tu mensaje (entre 10 y 2000 caracteres).', 422);
 }
 
 // Límite de envíos por IP (se guarda un pequeño registro temporal)
