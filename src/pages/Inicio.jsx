@@ -11,7 +11,7 @@ export default function Inicio() {
   return (
     <>
       <Seo
-        tituloCompleto="Ministerios Monte Sinaí Internacional"
+        tituloCompleto="Ministerios Monte Sinaí Internacional · Iglesia en El Bosque"
         descripcion="Iglesia cristiana en Av. Lo Martínez 942, El Bosque. Cultos miércoles y viernes 20:00 y domingo 18:30. ¡Te esperamos!"
       />
       <Banner />
