@@ -11,10 +11,10 @@
 // ---------- CONFIGURACIÓN (lo único que normalmente hay que cambiar) ----------
 
 // A qué correo llegan los mensajes del formulario
-const CORREO_DESTINO = 'mbarrera@mmsint.cl';
+const CORREO_DESTINO = 'pdunstan@mmsint.cl';
 
 // Desde qué correo salen (debe ser un correo de @mmsint.cl para no caer en spam)
-const CORREO_REMITENTE = 'mbarrera@mmsint.cl';
+const CORREO_REMITENTE = 'pdunstan@mmsint.cl';
 const NOMBRE_REMITENTE = 'Página web Monte Sinaí';
 
 // Máximo de mensajes por persona (misma IP) cada hora, contra el spam
